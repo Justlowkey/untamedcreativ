@@ -2,3 +2,7 @@
 Thumbs.db
 desktop.ini
 .vercel
+
+# Raw uncompressed source image folders (keep locally, deploy compressed JPEGs in images/)
+images/Standard Tekniks/
+images/theeaterylagos/
