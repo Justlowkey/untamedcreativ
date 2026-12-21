@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Augustine Favour | UntamedCreativ</title>
+<meta name="description" content="Augustine Favour is a Lagos-based designer working across visual identity, illustration, and UI. Unboxed, intentional, and compositionally driven.">
+<meta property="og:title" content="Augustine Favour | UntamedCreativ">
+<meta property="og:description" content="Augustine Favour is a Lagos-based designer working across visual identity, illustration, and UI. Unboxed, intentional, and compositionally driven.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#EEF1F6">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310131C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='34' fill='%232B4BFF'%3Eu%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F6;--ink:#10131C;--mute:#52596D;--blue:#2B4BFF;--line:#10131C1f;--pad:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 "Instrument Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;margin:0;line-height:1.02;letter-spacing:-.025em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;padding:10px 16px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600}
+.skip:focus{left:12px}
+.preview-bar{background:var(--blue);color:#fff;font-size:.86rem;padding:8px var(--pad);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
+.preview-bar a{text-decoration:underline;font-weight:600}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px var(--pad);background:#EEF1F6ee;backdrop-filter:blur(10px)}
+.top .logo b{font:800 1.1rem "Bricolage Grotesque",sans-serif;flex:none;white-space:nowrap}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-overflow-scrolling:touch}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;padding:8px 13px;border-radius:99px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.top nav a[aria-current]{background:var(--ink);color:#fff}
+.sec{padding:0 var(--pad);max-width:1100px;margin:0 auto}
+.hero{padding-top:38px}
+.hero h1{font-size:clamp(2.45rem,11.5vw,6.2rem);font-weight:800;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.do{margin:22px 0 0;font-size:1.1rem;color:var(--mute)}
+.do b{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.strip{overflow:hidden;margin:34px 0 10px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip .track{display:flex;gap:14px;width:max-content;animation:slide 38s linear infinite}
+.strip .track:hover{animation-play-state:paused}
+.strip a{position:relative;flex:none;width:210px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--c);display:flex;align-items:flex-end;padding:14px;color:#fff;font:800 1.15rem "Bricolage Grotesque",sans-serif}
+.strip a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,19,28,.64),rgba(16,19,28,0) 58%);pointer-events:none}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.strip a span{position:relative;z-index:1}
+@keyframes slide{to{transform:translateX(-50%)}}
+.h2{padding:64px 0 16px;font-size:clamp(1.8rem,7vw,3rem);font-weight:800}
+.works a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-top:1px solid var(--line);font:800 clamp(1.5rem,6.8vw,3.4rem) "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;transition:color .15s,padding-left .15s}
+.works a:last-child{border-bottom:1px solid var(--line)}
+.works a small{font:400 .9rem "Instrument Sans",sans-serif;color:var(--mute);letter-spacing:0;text-align:right;flex:none}
+.works a:hover,.works a:focus-visible{color:var(--blue);padding-left:10px}
+.say{display:grid;gap:14px}
+.say blockquote{margin:0;padding:22px;border-radius:22px;background:#fff}
+.say p{margin:0 0 12px;font-size:1.05rem}
+.say cite{font-style:normal;color:var(--mute);font-size:.9rem}
+.big{font:800 clamp(1.45rem,6vw,2.4rem)/1.12 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;max-width:26ch}
+.cta{padding:70px 0 20px}
+.cta h2{font-size:clamp(2rem,8.5vw,4.2rem);font-weight:800;max-width:16ch;margin-bottom:22px}
+footer{margin-top:50px;padding:30px var(--pad) 28px;border-top:1px solid var(--line);overflow:hidden}
+footer .name{font:800 clamp(3.4rem,25vw,16rem)/.85 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;white-space:nowrap;margin:8px 0 18px}
+footer .row{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);font-size:.92rem}
+footer .row a:hover{color:var(--ink)}
+.page{max-width:720px;margin:0 auto;padding:30px var(--pad) 0}
+.page h1{font-size:clamp(2.25rem,10vw,4rem);font-weight:800;margin-bottom:16px}
+.page p{margin:0 0 1em;max-width:60ch}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:16px 0 24px;color:var(--mute)}
+.facts dt{color:var(--ink);font-weight:600}.facts dd{margin:0}
+.shot{position:relative;display:grid;place-items:center;margin:16px 0;border-radius:18px;background:#fff;aspect-ratio:4/5;overflow:hidden;color:var(--mute);font-size:.86rem;padding:16px;text-align:center}
+.shot.has-img{padding:0;background:#fff}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.shot .ph{display:block;max-width:26ch}
+.shot.has-img .ph{display:none}
+.back{display:inline-block;margin-bottom:18px;font-weight:600;color:var(--blue)}
+.next{display:block;margin-top:30px;padding:22px;border-radius:20px;background:linear-gradient(135deg,rgba(16,19,28,.22),rgba(16,19,28,.04)),var(--c);color:#fff;font:800 1.4rem "Bricolage Grotesque",sans-serif}
+.next small{display:block;font:400 .85rem "Instrument Sans",sans-serif;opacity:.92;margin-bottom:4px}
+.grid2{display:grid;gap:12px}
+.card{padding:20px;border-radius:20px;background:#fff}
+.card h3{font-size:1.3rem;margin-bottom:6px}.card p{margin:0;color:var(--mute)}
+.empty{padding:24px;border-radius:20px;background:#fff;color:var(--mute)}
+.noscript{max-width:720px;margin:40px auto;padding:0 var(--pad)}
+@media(min-width:760px){.say,.grid2{grid-template-columns:1fr 1fr}.strip a{width:250px}}
+@media(prefers-reduced-motion:reduce){.strip .track{animation:none}.strip{overflow-x:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<div id="preview-bar" hidden></div>
+<header class="top"><a href="#" class="logo"><b id="brand">untamedcreativ</b></a><nav id="nav" aria-label="Main navigation"></nav></header>
+<main id="app" tabindex="-1"></main>
+<footer id="footer">
+  <div class="row"><span>Say hi, even if you don’t have a project yet.</span></div>
+  <div class="name">favour</div>
+  <div class="row"><a href="mailto:favouraugustine388@gmail.com">favouraugustine388@gmail.com</a><a href="https://www.instagram.com/untamedcreativ/">Instagram</a><a href="https://www.behance.net/untamedcreativity/">Behance</a><a href="https://x.com/untamedcreativ">X</a><span>© 2026 Untamed Creativity</span></div>
+</footer>
+<noscript>
+  <section class="noscript">
+    <h1>Augustine Favour | UntamedCreativ</h1>
+    <p>Lagos-based designer working across social media design, visual identity, and illustration.</p>
+    <p>JavaScript is turned off in your browser, so the full project view can’t load. Reach out directly at <a href="mailto:favouraugustine388@gmail.com">favouraugustine388@gmail.com</a> or visit <a href="https://www.instagram.com/untamedcreativ/">Instagram</a>, <a href="https://www.behance.net/untamedcreativity/">Behance</a>, or <a href="https://x.com/untamedcreativ">X</a>.</p>
+  </section>
+</noscript>
+<script>
+const DRAFT_KEY="untamed_cms_draft_v1";
+const FALLBACK_DATA={
+  site:{
+    brand:"untamedcreativ",
+    title:"Augustine Favour | UntamedCreativ",
+    description:"Augustine Favour is a Lagos-based designer working across visual identity, illustration, and UI. Unboxed, intentional, and compositionally driven.",
+    footerName:"favour",
+    footerNote:"Say hi, even if you don’t have a project yet.",
+    email:"favouraugustine388@gmail.com",
+    copyright:"© 2026 Untamed Creativity",
+    socials:[
+      {label:"Instagram",url:"https://www.instagram.com/untamedcreativ/"},
+      {label:"Behance",url:"https://www.behance.net/untamedcreativity/"},
+      {label:"X",url:"https://x.com/untamedcreativ"}
+    ],
+    heroLead:"hey, i’m Favour.",
+    heroAccent:"this is where my work lives.",
+    whatIDo:"social media design, visual identity, illustration",
+    offTheClock:"When I’m not designing, I’m on a controller, on a tennis court, or behind a DJ mixer.",
+    sandboxIntro:"Ideas I try because I love designing, whether or not they end up client-ready.",
+    sandboxPageIntro:"Explorations, side ideas and designing for the love of it.",
+    ctaHeading:"If your brand needs a visual system, let’s talk.",
+    about:[
+      "I’m Augustine Favour, a Lagos-based designer focused on social media design, visual identity and illustration.",
+      "Every project is a chance to explore layout, colour and composition in a way that feels intentional and alive. Whether you’re a new brand finding its voice or an existing one ready for a refresh, I make it make sense visually.",
+      "I start by understanding who you are and who you want your services to reach, then I build something that’s honest to both."
+    ],
+    contactIntro:"Open to internships and freelance projects. Even if you don’t have a project yet, say hi."
+  },
+  projects:[
+    {slug:"the-spot",title:"The Spot",cat:"Visual identity",date:"Feb 2026",color:"#E23D6B",role:"Visual identity, social media posts, merch",cover:"the-spot-cover.jpg",coverAlt:"The Spot project cover",text:["The Spot is a liquor store brand that needed more than a logo. It needed a presence.","The work covered a visual identity with colour palette, copy and mockups, plus social media posts and branded merch, so every touchpoint feels like the same place."],images:[{file:"the-spot-1.jpg",alt:"The Spot design sample 1"},{file:"the-spot-2.jpg",alt:"The Spot design sample 2"},{file:"the-spot-3.jpg",alt:"The Spot design sample 3"}]},
+    {slug:"the-eatery-lagos",title:"The Eatery Lagos",cat:"Social media design",date:"Sep 2025",color:"#E58A12",role:"Social media flyers",cover:"the-eatery-lagos-cover.jpg",coverAlt:"The Eatery Lagos project cover",text:["The Eatery Lagos is a food brand in Lekki. The brief: social media flyers that stop the scroll.","The designs lean into Lagos energy and internet culture, so the content feels native to the people it speaks to."],images:[{file:"the-eatery-lagos-1.jpg",alt:"The Eatery Lagos design sample 1"},{file:"the-eatery-lagos-2.jpg",alt:"The Eatery Lagos design sample 2"},{file:"the-eatery-lagos-3.jpg",alt:"The Eatery Lagos design sample 3"}]},
+    {slug:"standard-tekniks",title:"Standard Tekniks",cat:"Social media design",date:"Oct 2025",color:"#2B4BFF",role:"Social media flyers",cover:"standard-tekniks-cover.jpg",coverAlt:"Standard Tekniks project cover",text:["Standard Tekniks is an HVAC business that needed to explain technical services without losing everyday people.","The flyers break down efficient, cost-effective ways to use, install and maintain HVAC systems, and make something practical look engaging and trustworthy."],images:[{file:"standard-tekniks-1.jpg",alt:"Standard Tekniks design sample 1"},{file:"standard-tekniks-2.jpg",alt:"Standard Tekniks design sample 2"},{file:"standard-tekniks-3.jpg",alt:"Standard Tekniks design sample 3"}]},
+    {slug:"altedesk",title:"AlteDesk",cat:"Poster design",date:"May 2026",color:"#6B4DF0",role:"Poster design (passion project)",cover:"altedesk-cover.jpg",coverAlt:"AlteDesk project cover",text:["AlteDesk is a passion project: a stationery store, but only for the cool kids.","Made in one Sunday evening, the posters imagine how a brand like this could look and feel. Unbothered, aesthetic-forward and unapologetically niche."],images:[{file:"altedesk-1.jpg",alt:"AlteDesk design sample 1"},{file:"altedesk-2.jpg",alt:"AlteDesk design sample 2"},{file:"altedesk-3.jpg",alt:"AlteDesk design sample 3"}]}
+  ],
+  sandbox:[
+    {title:"Bus park branding",desc:"Branding a Lagos bus park around danfo culture and wayfinding."},
+    {title:"Sue Yah",desc:"A Suya-inspired law firm brand identity concept."},
+    {title:"Case Study logo",desc:"A logo for a weekly learning session for students."}
+  ],
+  testimonials:[
+    {quote:"Working with Favour really helped give my HVAC business an online presence, he gave a very good output considering the tight deadline he had.",cite:"Olushola, Standard Tekniks"},
+    {quote:"The way he made my brand feel confident with those designs, I could really confirm that it was done with so much intentionality",cite:"Tolani, The Spot"}
+  ]
+};
+
+const NAV=[["","Home"],["works","Works"],["about","About"],["sandbox","Sandbox"],["contact","Contact"]];
+const app=document.getElementById("app"),nav=document.getElementById("nav"),brandEl=document.getElementById("brand"),footerEl=document.getElementById("footer"),previewBar=document.getElementById("preview-bar");
+let DATA=FALLBACK_DATA;
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>{const v=String(u??"").trim();return /^(https?:\/\/|mailto:)/i.test(v)?v:"#"};
+const safeColor=c=>/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(c??"").trim())?c.trim():"#2B4BFF";
+const safeFile=f=>String(f??"").replace(/[^a-zA-Z0-9._-]/g,"");
+const slugify=s=>String(s??"").toLowerCase().trim().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,"");
+
+function shot(imgObj,fallbackFile,fallbackAlt){
+  const file=safeFile(typeof imgObj==="string"?imgObj:(imgObj&&imgObj.file)||fallbackFile);
+  const alt=(imgObj&&typeof imgObj==="object"&&imgObj.alt)?imgObj.alt:fallbackAlt;
+  if(!file)return"";
+  return `<figure class="shot" style="margin:16px 0"><img src="images/${esc(file)}" alt="${esc(alt)}" loading="lazy" decoding="async" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"><span class="ph">Add images/${esc(file)}</span></figure>`;
+}
+
+function tiles(){
+  const list=DATA.projects||[];
+  if(!list.length)return"";
+  const render=(p,dup)=>{
+    const cover=safeFile(p.cover||`${slugify(p.slug)}-cover.jpg`);
+    return `<a href="#${encodeURIComponent(slugify(p.slug))}" style="--c:${safeColor(p.color)}"${dup?' aria-hidden="true" tabindex="-1"':""}><img src="images/${esc(cover)}" alt="" decoding="async" onerror="this.remove()"><span>${esc(p.title)}</span></a>`;
+  };
+  return list.map(p=>render(p,false)).join("")+list.map(p=>render(p,true)).join("");
+}
+
+function worksList(){
+  const list=DATA.projects||[];
+  if(!list.length)return `<p class="empty">No projects published yet.</p>`;
+  return `<div class="works">${list.map(p=>`<a href="#${encodeURIComponent(slugify(p.slug))}">${esc(p.title)}<small>${esc(p.cat)}<br>${esc(p.date)}</small></a>`).join("")}</div>`;
+}
+
+function ctaBlock(){
+  const s=DATA.site;
+  return `<section class="sec cta"><h2>${esc(s.ctaHeading)}</h2><a class="btn" href="mailto:${esc(s.email)}">Contact me</a></section>`;
+}
+
+function renderChrome(){
+  const s=DATA.site;
+  document.title=s.title||"Augustine Favour | UntamedCreativ";
+  const descMeta=document.querySelector('meta[name="description"]');
+  if(descMeta&&s.description)descMeta.setAttribute("content",s.description);
+  brandEl.textContent=s.brand||"untamedcreativ";
+  const socials=(s.socials||[]).map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a>`).join("");
+  footerEl.innerHTML=`<div class="row"><span>${esc(s.footerNote)}</span></div><div class="name">${esc(s.footerName)}</div><div class="row"><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${socials}<span>${esc(s.copyright)}</span></div>`;
+}
+
+const VIEWS={
+  "":()=>{
+    const s=DATA.site;
+    const strip=DATA.projects.length?`<div class="strip" aria-label="Selected projects"><div class="track">${tiles()}</div></div>`:"";
+    const say=(DATA.testimonials||[]).length?`<section class="sec"><h2 class="h2">What people say</h2><div class="say">${DATA.testimonials.map(t=>`<blockquote><p>${esc(t.quote)}</p><cite>${esc(t.cite)}</cite></blockquote>`).join("")}</div></section>`:"";
+    return `<section class="sec hero"><h1>${esc(s.heroLead)} <em>${esc(s.heroAccent)}</em></h1><p class="do"><b>What I do:</b> ${esc(s.whatIDo)}</p><div class="btns"><a class="btn" href="#contact">Reach out</a><a class="btn alt" href="#works">See my work</a></div></section>${strip}<section class="sec"><h2 class="h2">Selected work</h2>${worksList()}</section>${say}<section class="sec"><h2 class="h2">Off the clock</h2><p class="big">${esc(s.offTheClock)}</p></section><section class="sec"><h2 class="h2">Sandbox</h2><p class="big">${esc(s.sandboxIntro)}</p><div class="btns"><a class="btn alt" href="#sandbox">Open the sandbox</a></div></section>${ctaBlock()}`;
+  },
+  works:()=>`<section class="sec hero"><h1>Works</h1></section><section class="sec" style="margin-top:24px">${worksList()}</section>`,
+  about:()=>{
+    const s=DATA.site;
+    return `<article class="page"><h1>About</h1>${(s.about||[]).map(p=>`<p>${esc(p)}</p>`).join("")}<div class="btns"><a class="btn" href="mailto:${esc(s.email)}">Hire me</a></div></article>`;
+  },
+  sandbox:()=>{
+    const s=DATA.site;
+    const items=(DATA.sandbox||[]);
+    const grid=items.length?`<div class="grid2">${items.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p></div>`).join("")}</div>`:`<p class="empty">No sandbox entries yet.</p>`;
+    return `<article class="page"><h1>Sandbox</h1><p>${esc(s.sandboxPageIntro)}</p>${grid}</article>`;
+  },
+  contact:()=>{
+    const s=DATA.site;
+    const socials=(s.socials||[]).map(x=>`<a class="btn alt" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a>`).join("");
+    return `<article class="page"><h1>Contact</h1><p>${esc(s.contactIntro)}</p><div class="btns"><a class="btn" href="mailto:${esc(s.email)}">${esc(s.email)}</a></div><div class="btns">${socials}</div></article>`;
+  },
+  notfound:()=>`<article class="page"><h1>Page not found</h1><p>That link doesn’t match any page or project.</p><div class="btns"><a class="btn" href="#">Go home</a><a class="btn alt" href="#works">See works</a></div></article>`
+};
+
+function projectView(p,i){
+  const list=DATA.projects||[];
+  const sSlug=slugify(p.slug);
+  const imgs=Array.isArray(p.images)&&p.images.length
+    ? p.images
+    : [1,2,3].map(k=>({file:`${sSlug}-${k}.jpg`,alt:`${p.title} design sample ${k}`}));
+  const shots=imgs.map((img,idx)=>shot(img,`${sSlug}-${idx+1}.jpg`,`${p.title} design sample ${idx+1}`)).join("");
+  const next=list.length>1?list[(i+1)%list.length]:null;
+  const nextHtml=next?`<a class="next" href="#${encodeURIComponent(slugify(next.slug))}" style="--c:${safeColor(next.color)}"><small>Next project</small>${esc(next.title)}</a>`:"";
+  return `<article class="page"><a class="back" href="#works">Back to works</a><h1>${esc(p.title)}</h1><dl class="facts"><dt>Role</dt><dd>${esc(p.role)}</dd><dt>Type</dt><dd>${esc(p.cat)}</dd><dt>Date</dt><dd>${esc(p.date)}</dd></dl>${(p.text||[]).map(t=>`<p>${esc(t)}</p>`).join("")}${shots}${nextHtml}</article>`;
+}
+
+function route(){
+  const rawHash=location.hash.slice(1);
+  let h="";
+  try{h=decodeURIComponent(rawHash)}catch{h=rawHash}
+  const idx=(DATA.projects||[]).findIndex(p=>slugify(p.slug)===h);
+  let cur="";
+  if(idx>-1){
+    app.innerHTML=projectView(DATA.projects[idx],idx);
+    cur="works";
+  }else if(VIEWS[h]){
+    app.innerHTML=VIEWS[h]();
+    cur=h;
+  }else{
+    app.innerHTML=VIEWS.notfound();
+    cur="";
+  }
+  nav.innerHTML=NAV.map(([k,t])=>`<a href="#${k}"${k===cur?' aria-current="page"':""}>${t}</a>`).join("");
+  window.scrollTo(0,0);
+}
+
+function normalizeData(raw){
+  if(!raw||typeof raw!=="object")return FALLBACK_DATA;
+  return {
+    site:Object.assign({},FALLBACK_DATA.site,raw.site||{}),
+    projects:Array.isArray(raw.projects)?raw.projects:FALLBACK_DATA.projects,
+    sandbox:Array.isArray(raw.sandbox)?raw.sandbox:FALLBACK_DATA.sandbox,
+    testimonials:Array.isArray(raw.testimonials)?raw.testimonials:FALLBACK_DATA.testimonials
+  };
+}
+
+async function init(){
+  const isPreview=new URLSearchParams(location.search).get("preview")==="1";
+  let loaded=false;
+  if(isPreview){
+    try{
+      const saved=localStorage.getItem(DRAFT_KEY);
+      if(saved){
+        DATA=normalizeData(JSON.parse(saved));
+        previewBar.hidden=false;
+        previewBar.className="preview-bar";
+        previewBar.innerHTML=`<span>Draft preview (not live yet)</span><a href="admin/index.html">Back to editor</a><a href="index.html">View live data</a>`;
+        loaded=true;
+      }
+    }catch{}
+  }
+  if(!loaded){
+    try{
+      const res=await fetch("data.json",{cache:"no-cache"});
+      if(res.ok){
+        DATA=normalizeData(await res.json());
+      }
+    }catch{
+      DATA=FALLBACK_DATA;
+    }
+  }
+  renderChrome();
+  route();
+  addEventListener("hashchange",route);
+}
+init();
+</script>
+</body>
+</html>

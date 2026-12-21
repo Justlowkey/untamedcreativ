@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>UntamedCreativ CMS</title>
+<meta name="theme-color" content="#EEF1F6">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310131C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='34' fill='%232B4BFF'%3Eu%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F6;--card:#fff;--ink:#10131C;--mute:#52596D;--blue:#2B4BFF;
+  --line:#10131C1f;--ok:#0F7A4A;--ok-bg:#E7F6EE;--warn:#9A5400;--warn-bg:#FFF2DE;
+  --bad:#B42318;--bad-bg:#FDECEC;--r:18px;--pad:16px
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .96rem/1.5 "Instrument Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(40px + env(safe-area-inset-bottom)) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:inherit}
+
+.top{position:sticky;top:0;z-index:10;background:#EEF1F6f2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1040px;margin:0 auto;padding:12px var(--pad);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.brand{display:flex;align-items:baseline;gap:8px;margin-right:auto}
+.brand b{font:800 1.15rem "Bricolage Grotesque",sans-serif}
+.brand span{font-size:.82rem;color:var(--mute);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--mute)}
+.pill.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.pill.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+
+.tabs{max-width:1040px;margin:0 auto;padding:0 var(--pad) 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:transparent;padding:8px 14px;border-radius:99px;font-weight:600;font-size:.9rem;cursor:pointer;color:var(--mute)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+
+.wrap{max-width:1040px;margin:0 auto;padding:18px var(--pad) 0}
+.notice{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.88rem;color:var(--mute);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.notice strong{color:var(--ink)}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar h2{font-size:1.55rem;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:99px;padding:10px 16px;font-weight:600;font-size:.88rem;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.blue{background:var(--blue)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.danger{background:var(--bad-bg);color:var(--bad)}
+.btn.sm{padding:6px 11px;font-size:.8rem}
+.icon-btn{border:0;background:#F3F5F9;border-radius:10px;padding:7px 10px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--ink)}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.icon-btn.danger{background:var(--bad-bg);color:var(--bad)}
+
+.card{background:var(--card);border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.stack{display:grid;gap:12px}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.swatch{width:40px;height:48px;border-radius:10px;flex:none;background:var(--c,#2B4BFF);overflow:hidden;position:relative}
+.swatch img{width:100%;height:100%;object-fit:cover;display:block}
+.item-info{min-width:140px;flex:1}
+.item-info b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.08rem}
+.item-info small{color:var(--mute);font-size:.82rem}
+.item-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+.editor-grid{display:grid;gap:16px}
+@media(min-width:860px){.editor-grid{grid-template-columns:1.25fr .75fr;align-items:start}}
+
+.field{display:grid;gap:5px}
+.field label{font-size:.82rem;font-weight:600;color:var(--mute)}
+.field input[type="text"],.field input[type="email"],.field input[type="url"],.field select,.field textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:.95rem
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px #2B4BFF22}
+.field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.hint{font-size:.78rem;color:var(--mute)}
+.row2{display:grid;gap:12px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.row3{display:grid;gap:10px}
+@media(min-width:560px){.row3{grid-template-columns:1fr 1fr 1fr}}
+.color-row{display:flex;gap:8px;align-items:center}
+.color-row input[type="color"]{width:44px;height:42px;border:1.5px solid var(--line);border-radius:10px;padding:2px;background:#fff;cursor:pointer;flex:none}
+
+.preview-tile{position:relative;width:100%;max-width:260px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--c,#2B4BFF);display:flex;align-items:flex-end;padding:16px;color:#fff;font:800 1.25rem "Bricolage Grotesque",sans-serif}
+.preview-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,19,28,.64),rgba(16,19,28,0) 58%);pointer-events:none}
+.preview-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.preview-tile span{position:relative;z-index:1}
+
+.img-slot{border:1px solid var(--line);border-radius:14px;padding:12px;background:#F8F9FC;display:grid;gap:10px}
+.img-slot-top{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.thumb{width:76px;height:95px;border-radius:10px;background:#fff;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;font-size:.7rem;color:var(--mute);text-align:center;padding:4px;flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.img-meta{flex:1;min-width:180px;display:grid;gap:8px}
+.file-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-size:.82rem;font-weight:600;cursor:pointer}
+.file-btn input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+
+.drop{border:2px dashed #10131C33;border-radius:14px;padding:16px;text-align:center;background:#F8F9FC;color:var(--mute);font-size:.88rem;cursor:pointer}
+.drop.over{border-color:var(--blue);background:#EEF2FF;color:var(--ink)}
+
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{padding:10px 12px;border-radius:12px;font-size:.88rem;display:flex;gap:8px;align-items:flex-start}
+.checks li.ok{background:var(--ok-bg);color:var(--ok)}
+.checks li.warn{background:var(--warn-bg);color:var(--warn)}
+.checks li.bad{background:var(--bad-bg);color:var(--bad)}
+
+.json-box{width:100%;min-height:200px;font:400 .8rem/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;background:#0F1219;color:#E6EAF2;border-radius:14px;padding:14px;border:0;resize:vertical}
+.steps{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--mute);font-size:.9rem}
+.steps strong{color:var(--ink)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:.88rem;font-weight:600;z-index:50;box-shadow:0 8px 24px #0004;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.divider{height:1px;background:var(--line);margin:4px 0}
+.empty{text-align:center;padding:28px 16px;color:var(--mute);background:#fff;border-radius:16px;border:1px dashed var(--line)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><b>untamedcreativ</b><span>CMS</span></div>
+    <span id="status-pill" class="pill">Loading…</span>
+    <span id="pending-pill" class="pill warn" hidden></span>
+    <a class="btn alt sm" href="../index.html?preview=1" target="_blank" rel="noopener">Preview draft</a>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="CMS sections" id="tabs"></nav>
+</header>
+
+<main class="wrap">
+  <div class="notice">
+    <span><strong>Static editor:</strong> edits save in this browser as a draft. Nothing goes live until you save or upload <code>data.json</code> (and new images) to GitHub.</span>
+    <button type="button" class="btn alt sm" id="quick-connect" hidden>Connect folder</button>
+  </div>
+  <div id="panel"></div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DRAFT_KEY = "untamed_cms_draft_v1";
+const MAX_BYTES = 500 * 1024;
+const TARGET_BYTES = 450 * 1024;
+const DEFAULT_DATA = {
+  site: {
+    brand: "untamedcreativ",
+    title: "Augustine Favour | UntamedCreativ",
+    description: "Augustine Favour is a Lagos-based designer working across visual identity, illustration, and UI. Unboxed, intentional, and compositionally driven.",
+    footerName: "favour",
+    footerNote: "Say hi, even if you don’t have a project yet.",
+    email: "favouraugustine388@gmail.com",
+    copyright: "© 2026 Untamed Creativity",
+    socials: [
+      { label: "Instagram", url: "https://www.instagram.com/untamedcreativ/" },
+      { label: "Behance", url: "https://www.behance.net/untamedcreativity/" },
+      { label: "X", url: "https://x.com/untamedcreativ" }
+    ],
+    heroLead: "hey, i’m Favour.",
+    heroAccent: "this is where my work lives.",
+    whatIDo: "social media design, visual identity, illustration",
+    offTheClock: "When I’m not designing, I’m on a controller, on a tennis court, or behind a DJ mixer.",
+    sandboxIntro: "Ideas I try because I love designing, whether or not they end up client-ready.",
+    sandboxPageIntro: "Explorations, side ideas and designing for the love of it.",
+    ctaHeading: "If your brand needs a visual system, let’s talk.",
+    about: [
+      "I’m Augustine Favour, a Lagos-based designer focused on social media design, visual identity and illustration.",
+      "Every project is a chance to explore layout, colour and composition in a way that feels intentional and alive. Whether you’re a new brand finding its voice or an existing one ready for a refresh, I make it make sense visually.",
+      "I start by understanding who you are and who you want your services to reach, then I build something that’s honest to both."
+    ],
+    contactIntro: "Open to internships and freelance projects. Even if you don’t have a project yet, say hi."
+  },
+  projects: [
+    {
+      slug: "the-spot", title: "The Spot", cat: "Visual identity", date: "Feb 2026", color: "#E23D6B",
+      role: "Visual identity, social media posts, merch", cover: "the-spot-cover.jpg", coverAlt: "The Spot project cover",
+      text: [
+        "The Spot is a liquor store brand that needed more than a logo. It needed a presence.",
+        "The work covered a visual identity with colour palette, copy and mockups, plus social media posts and branded merch, so every touchpoint feels like the same place."
+      ],
+      images: [
+        { file: "the-spot-1.jpg", alt: "The Spot design sample 1" },
+        { file: "the-spot-2.jpg", alt: "The Spot design sample 2" },
+        { file: "the-spot-3.jpg", alt: "The Spot design sample 3" }
+      ]
+    },
+    {
+      slug: "the-eatery-lagos", title: "The Eatery Lagos", cat: "Social media design", date: "Sep 2025", color: "#E58A12",
+      role: "Social media flyers", cover: "the-eatery-lagos-cover.jpg", coverAlt: "The Eatery Lagos project cover",
+      text: [
+        "The Eatery Lagos is a food brand in Lekki. The brief: social media flyers that stop the scroll.",
+        "The designs lean into Lagos energy and internet culture, so the content feels native to the people it speaks to."
+      ],
+      images: [
+        { file: "the-eatery-lagos-1.jpg", alt: "The Eatery Lagos design sample 1" },
+        { file: "the-eatery-lagos-2.jpg", alt: "The Eatery Lagos design sample 2" },
+        { file: "the-eatery-lagos-3.jpg", alt: "The Eatery Lagos design sample 3" }
+      ]
+    },
+    {
+      slug: "standard-tekniks", title: "Standard Tekniks", cat: "Social media design", date: "Oct 2025", color: "#2B4BFF",
+      role: "Social media flyers", cover: "standard-tekniks-cover.jpg", coverAlt: "Standard Tekniks project cover",
+      text: [
+        "Standard Tekniks is an HVAC business that needed to explain technical services without losing everyday people.",
+        "The flyers break down efficient, cost-effective ways to use, install and maintain HVAC systems, and make something practical look engaging and trustworthy."
+      ],
+      images: [
+        { file: "standard-tekniks-1.jpg", alt: "Standard Tekniks design sample 1" },
+        { file: "standard-tekniks-2.jpg", alt: "Standard Tekniks design sample 2" },
+        { file: "standard-tekniks-3.jpg", alt: "Standard Tekniks design sample 3" }
+      ]
+    },
+    {
+      slug: "altedesk", title: "AlteDesk", cat: "Poster design", date: "May 2026", color: "#6B4DF0",
+      role: "Poster design (passion project)", cover: "altedesk-cover.jpg", coverAlt: "AlteDesk project cover",
+      text: [
+        "AlteDesk is a passion project: a stationery store, but only for the cool kids.",
+        "Made in one Sunday evening, the posters imagine how a brand like this could look and feel. Unbothered, aesthetic-forward and unapologetically niche."
+      ],
+      images: [
+        { file: "altedesk-1.jpg", alt: "AlteDesk design sample 1" },
+        { file: "altedesk-2.jpg", alt: "AlteDesk design sample 2" },
+        { file: "altedesk-3.jpg", alt: "AlteDesk design sample 3" }
+      ]
+    }
+  ],
+  sandbox: [
+    { title: "Bus park branding", desc: "Branding a Lagos bus park around danfo culture and wayfinding." },
+    { title: "Sue Yah", desc: "A Suya-inspired law firm brand identity concept." },
+    { title: "Case Study logo", desc: "A logo for a weekly learning session for students." }
+  ],
+  testimonials: [
+    { quote: "Working with Favour really helped give my HVAC business an online presence, he gave a very good output considering the tight deadline he had.", cite: "Olushola, Standard Tekniks" },
+    { quote: "The way he made my brand feel confident with those designs, I could really confirm that it was done with so much intentionality", cite: "Tolani, The Spot" }
+  ]
+};
+
+const TABS = [
+  ["projects", "Projects"],
+  ["sandbox", "Sandbox"],
+  ["testimonials", "Testimonials"],
+  ["site", "Site Info"],
+  ["publish", "Save & Publish"]
+];
+
+let data = structuredClone(DEFAULT_DATA);
+let tab = "projects";
+let selectedProject = -1;
+let dirHandle = null;
+let dirty = false;
+let sourceLabel = "Default data";
+let compSettings = { format: "image/jpeg", coverWidth: 900, detailWidth: 1400 };
+// filename -> { blob, url, origBytes, bytes, width, height, format, saved }
+const pendingImages = new Map();
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const slugify = s => String(s ?? "").toLowerCase().trim().replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+const safeFile = f => String(f ?? "").trim().replace(/[^a-zA-Z0-9._-]/g, "");
+const safeHex = c => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(c ?? "").trim()) ? String(c).trim() : "#2B4BFF";
+const fmtKB = b => b >= 1024 * 1024 ? (b / (1024 * 1024)).toFixed(2) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+const splitParas = txt => txt.split(/\n\s*\n+/).map(p => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
+const joinParas = arr => (Array.isArray(arr) ? arr : []).join("\n\n");
+
+let toastTimer;
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function normalizeData(raw) {
+  if (!raw || typeof raw !== "object") return structuredClone(DEFAULT_DATA);
+  const projects = (Array.isArray(raw.projects) ? raw.projects : DEFAULT_DATA.projects).map(p => {
+    const slug = slugify(p.slug || p.title || "project");
+    return {
+      slug,
+      title: String(p.title ?? ""),
+      cat: String(p.cat ?? ""),
+      date: String(p.date ?? ""),
+      color: safeHex(p.color),
+      role: String(p.role ?? ""),
+      cover: safeFile(p.cover || `${slug}-cover.jpg`),
+      coverAlt: String(p.coverAlt ?? ""),
+      text: Array.isArray(p.text) ? p.text.map(String) : [],
+      images: Array.isArray(p.images)
+        ? p.images.map((im, i) => typeof im === "string"
+            ? { file: safeFile(im), alt: "" }
+            : { file: safeFile(im.file || `${slug}-${i + 1}.jpg`), alt: String(im.alt ?? "") })
+        : [1, 2, 3].map(k => ({ file: `${slug}-${k}.jpg`, alt: "" }))
+    };
+  });
+  return {
+    site: Object.assign(structuredClone(DEFAULT_DATA.site), raw.site || {}, {
+      socials: Array.isArray(raw.site?.socials) ? raw.site.socials.map(s => ({ label: String(s.label ?? ""), url: String(s.url ?? "") })) : structuredClone(DEFAULT_DATA.site.socials),
+      about: Array.isArray(raw.site?.about) ? raw.site.about.map(String) : structuredClone(DEFAULT_DATA.site.about)
+    }),
+    projects,
+    sandbox: (Array.isArray(raw.sandbox) ? raw.sandbox : DEFAULT_DATA.sandbox).map(s => ({ title: String(s.title ?? ""), desc: String(s.desc ?? "") })),
+    testimonials: (Array.isArray(raw.testimonials) ? raw.testimonials : DEFAULT_DATA.testimonials).map(t => ({ quote: String(t.quote ?? ""), cite: String(t.cite ?? "") }))
+  };
+}
+
+function saveDraft() {
+  dirty = true;
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch {}
+  updateStatus();
+}
+
+function updateStatus() {
+  const pill = $("#status-pill");
+  if (dirHandle && !dirty) {
+    pill.textContent = "Saved to folder";
+    pill.className = "pill ok";
+  } else if (dirty) {
+    pill.textContent = "Draft (not exported)";
+    pill.className = "pill warn";
+  } else {
+    pill.textContent = sourceLabel;
+    pill.className = "pill ok";
+  }
+  const unsavedImgs = [...pendingImages.values()].filter(x => !x.saved).length;
+  const pp = $("#pending-pill");
+  if (unsavedImgs > 0) {
+    pp.hidden = false;
+    pp.textContent = `${unsavedImgs} image${unsavedImgs > 1 ? "s" : ""} to save`;
+  } else {
+    pp.hidden = true;
+  }
+}
+
+function previewSrc(file) {
+  const safe = safeFile(file);
+  if (!safe) return "";
+  if (pendingImages.has(safe)) return pendingImages.get(safe).url;
+  return `../images/${encodeURIComponent(safe)}`;
+}
+
+function buildExt(format) {
+  return format === "image/webp" ? "webp" : "jpg";
+}
+
+function swapExt(filename, format) {
+  const base = safeFile(filename).replace(/\.(jpe?g|png|webp|gif)$/i, "") || "image";
+  return `${base}.${buildExt(format)}`;
+}
+
+function loadBitmap(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Could not read image")); };
+    img.src = url;
+  });
+}
+
+function canvasToBlob(canvas, format, quality) {
+  return new Promise(resolve => canvas.toBlob(b => resolve(b), format, quality));
+}
+
+async function compressImage(file, maxWidth, format) {
+  if (!file.type.startsWith("image/")) throw new Error("Choose an image file (JPG, PNG, or WebP).");
+  const img = await loadBitmap(file);
+  let w = img.naturalWidth || img.width;
+  let h = img.naturalHeight || img.height;
+  if (w > maxWidth) {
+    h = Math.round(h * (maxWidth / w));
+    w = maxWidth;
+  }
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  const renderCanvas = () => {
+    canvas.width = Math.max(1, w);
+    canvas.height = Math.max(1, h);
+    if (format === "image/jpeg") {
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  };
+
+  let bestBlob = null;
+  for (let pass = 0; pass < 4; pass++) {
+    renderCanvas();
+    for (let q = 0.86; q >= 0.42; q -= 0.08) {
+      const blob = await canvasToBlob(canvas, format, +q.toFixed(2));
+      if (!blob) throw new Error("Compression failed in this browser.");
+      bestBlob = blob;
+      if (blob.size <= TARGET_BYTES) {
+        return { blob, width: canvas.width, height: canvas.height, format, origBytes: file.size };
+      }
+    }
+    if (bestBlob && bestBlob.size <= MAX_BYTES) {
+      return { blob: bestBlob, width: canvas.width, height: canvas.height, format, origBytes: file.size };
+    }
+    w = Math.round(w * 0.82);
+    h = Math.round(h * 0.82);
+  }
+  return { blob: bestBlob, width: canvas.width, height: canvas.height, format, origBytes: file.size };
+}
+
+function registerPendingImage(filename, result) {
+  const safe = safeFile(filename);
+  if (pendingImages.has(safe)) URL.revokeObjectURL(pendingImages.get(safe).url);
+  const url = URL.createObjectURL(result.blob);
+  pendingImages.set(safe, {
+    blob: result.blob,
+    url,
+    origBytes: result.origBytes,
+    bytes: result.blob.size,
+    width: result.width,
+    height: result.height,
+    format: result.format,
+    saved: false
+  });
+  updateStatus();
+  return safe;
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function writeToFolder(filename, blobOrText, subfolder) {
+  if (!dirHandle) throw new Error("No folder connected.");
+  const targetDir = subfolder ? await dirHandle.getDirectoryHandle(subfolder, { create: true }) : dirHandle;
+  const fh = await targetDir.getFileHandle(filename, { create: true });
+  const w = await fh.createWritable();
+  await w.write(blobOrText);
+  await w.close();
+}
+
+async function connectFolder() {
+  if (!("showDirectoryPicker" in window)) {
+    toast("Folder sync needs Chrome or Edge on desktop. Use Download/Import instead.");
+    return;
+  }
+  try {
+    dirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+    try {
+      const fh = await dirHandle.getFileHandle("data.json");
+      const text = await (await fh.getFile()).text();
+      if (!dirty || confirm("Load data.json from the connected folder and replace your current draft?")) {
+        data = normalizeData(JSON.parse(text));
+        dirty = false;
+        sourceLabel = "Connected folder";
+        try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch {}
+      }
+    } catch {
+      // data.json doesn't exist yet in that folder — we'll create it on save
+    }
+    $("#quick-connect").textContent = "Save to folder";
+    updateStatus();
+    render();
+    toast("Folder connected. Ready to save directly.");
+  } catch (err) {
+    if (err.name !== "AbortError") toast("Could not open folder.");
+  }
+}
+
+async function saveAllToFolder() {
+  if (!dirHandle) {
+    await connectFolder();
+    if (!dirHandle) return;
+  }
+  try {
+    await writeToFolder("data.json", JSON.stringify(data, null, 2) + "\n");
+    let imgCount = 0;
+    for (const [name, info] of pendingImages.entries()) {
+      if (!info.saved) {
+        await writeToFolder(name, info.blob, "images");
+        info.saved = true;
+        imgCount++;
+      }
+    }
+    dirty = false;
+    sourceLabel = "Saved to folder";
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch {}
+    updateStatus();
+    render();
+    toast(imgCount ? `Saved data.json + ${imgCount} image${imgCount > 1 ? "s" : ""}` : "Saved data.json to folder");
+  } catch (err) {
+    toast("Save failed: " + err.message);
+  }
+}
+
+function moveItem(arr, idx, delta) {
+  const to = idx + delta;
+  if (to < 0 || to >= arr.length) return;
+  const [item] = arr.splice(idx, 1);
+  arr.splice(to, 0, item);
+  saveDraft();
+  render();
+}
+
+function validate() {
+  const items = [];
+  const slugs = new Map();
+  if (!data.projects.length) items.push({ lvl: "warn", msg: "No projects added yet." });
+  data.projects.forEach((p, i) => {
+    const label = p.title || `Project #${i + 1}`;
+    const s = slugify(p.slug);
+    if (!p.title.trim()) items.push({ lvl: "bad", msg: `${label}: missing title.` });
+    if (!s) items.push({ lvl: "bad", msg: `${label}: missing URL slug.` });
+    else slugs.set(s, (slugs.get(s) || 0) + 1);
+    if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(p.color)) items.push({ lvl: "warn", msg: `${label}: invalid color hex (${p.color}).` });
+    if (!p.text.length) items.push({ lvl: "warn", msg: `${label}: no description paragraphs yet.` });
+    p.images.forEach((im, j) => {
+      if (!im.alt.trim()) items.push({ lvl: "warn", msg: `${label} image ${j + 1} (${im.file}): missing alt text.` });
+    });
+  });
+  for (const [s, count] of slugs.entries()) {
+    if (count > 1) items.push({ lvl: "bad", msg: `Duplicate project slug "${s}" (${count} projects share it).` });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.site.email || "")) {
+    items.push({ lvl: "bad", msg: "Site email address looks invalid." });
+  }
+  (data.site.socials || []).forEach(s => {
+    if (s.url && !/^https?:\/\//i.test(s.url)) items.push({ lvl: "warn", msg: `Social link "${s.label}" should start with https://` });
+  });
+  for (const [name, info] of pendingImages.entries()) {
+    if (info.bytes > MAX_BYTES) items.push({ lvl: "bad", msg: `Image ${name} is ${fmtKB(info.bytes)} (over 500 KB target).` });
+    if (!info.saved) items.push({ lvl: "warn", msg: `Image ${name} hasn't been downloaded or saved to images/ yet.` });
+  }
+  if (!items.length) items.push({ lvl: "ok", msg: "All checks passed. Ready to export and publish." });
+  return items;
+}
+
+function renderTabs() {
+  $("#tabs").innerHTML = TABS.map(([id, label]) =>
+    `<button type="button" role="tab" class="tab" data-tab="${id}" aria-selected="${tab === id}">${label}</button>`
+  ).join("");
+}
+
+function renderProjectsList() {
+  const rows = data.projects.map((p, i) => `
+    <div class="item">
+      <div class="swatch" style="--c:${safeHex(p.color)}"><img src="${esc(previewSrc(p.cover))}" alt="" onerror="this.remove()"></div>
+      <div class="item-info">
+        <b>${esc(p.title || "Untitled")}</b>
+        <small>#${esc(p.slug)} · ${esc(p.cat || "No category")} · ${esc(p.date || "No date")}</small>
+      </div>
+      <div class="item-actions">
+        <button type="button" class="icon-btn" data-pmove="${i}:-1" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+        <button type="button" class="icon-btn" data-pmove="${i}:1" ${i === data.projects.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+        <button type="button" class="icon-btn" data-pedit="${i}">Edit</button>
+        <button type="button" class="icon-btn danger" data-pdel="${i}">Delete</button>
+      </div>
+    </div>
+  `).join("");
+  return `
+    <div class="bar">
+      <h2>Projects (${data.projects.length})</h2>
+      <button type="button" class="btn blue" id="add-project">+ Add project</button>
+    </div>
+    <div class="list">${rows || `<div class="empty">No projects yet. Click “Add project” to start.</div>`}</div>
+  `;
+}
+
+function imageBadge(file) {
+  const info = pendingImages.get(safeFile(file));
+  if (!info) return "";
+  const ok = info.bytes <= MAX_BYTES;
+  const savedTxt = info.saved ? " · saved" : " · not saved";
+  return `<span class="pill ${ok ? "ok" : "bad"}">${fmtKB(info.origBytes)} → ${fmtKB(info.bytes)} (${info.width}×${info.height})${savedTxt}</span>`;
+}
+
+function renderProjectEditor(idx) {
+  const p = data.projects[idx];
+  const coverInfo = pendingImages.get(safeFile(p.cover));
+  const detailRows = p.images.map((im, j) => {
+    const info = pendingImages.get(safeFile(im.file));
+    return `
+      <div class="img-slot">
+        <div class="img-slot-top">
+          <div class="thumb"><img src="${esc(previewSrc(im.file))}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Missing'}))"></div>
+          <div class="img-meta">
+            <div class="row2">
+              <div class="field"><label>Filename (in images/)</label><input type="text" data-imgf="${j}" value="${esc(im.file)}"></div>
+              <div class="field"><label>Alt text</label><input type="text" data-imga="${j}" value="${esc(im.alt)}" placeholder="Describe the image"></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <label class="file-btn">Replace & compress<input type="file" accept="image/*" data-imgup="${j}"></label>
+              ${info ? `<button type="button" class="icon-btn" data-dl="${esc(im.file)}">Download</button>` : ""}
+              <button type="button" class="icon-btn" data-imove="${j}:-1" ${j === 0 ? "disabled" : ""} aria-label="Move image up">↑</button>
+              <button type="button" class="icon-btn" data-imove="${j}:1" ${j === p.images.length - 1 ? "disabled" : ""} aria-label="Move image down">↓</button>
+              <button type="button" class="icon-btn danger" data-idel="${j}">Remove</button>
+            </div>
+            ${imageBadge(im.file)}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="bar">
+      <button type="button" class="btn alt sm" id="back-projects">← All projects</button>
+      <h2 style="font-size:1.3rem">${esc(p.title || "Untitled project")}</h2>
+      <button type="button" class="icon-btn" id="dup-project">Duplicate</button>
+      <button type="button" class="btn danger sm" id="del-current">Delete</button>
+    </div>
+    <div class="editor-grid">
+      <div class="stack">
+        <section class="card stack">
+          <h3>Project details</h3>
+          <div class="row2">
+            <div class="field"><label for="p-title">Title</label><input id="p-title" type="text" value="${esc(p.title)}"></div>
+            <div class="field">
+              <label for="p-slug">URL slug</label>
+              <div style="display:flex;gap:6px">
+                <input id="p-slug" type="text" value="${esc(p.slug)}">
+                <button type="button" class="icon-btn" id="sync-slug" title="Rename slug and image filenames from title">Sync</button>
+              </div>
+              <span class="hint">Route: #${esc(slugify(p.slug) || "slug")}</span>
+            </div>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="p-cat">Category</label><input id="p-cat" type="text" value="${esc(p.cat)}"></div>
+            <div class="field"><label for="p-date">Date</label><input id="p-date" type="text" value="${esc(p.date)}" placeholder="e.g. Feb 2026"></div>
+            <div class="field">
+              <label for="p-color">Card color</label>
+              <div class="color-row">
+                <input id="p-color-pick" type="color" value="${safeHex(p.color)}" aria-label="Pick card color">
+                <input id="p-color" type="text" value="${esc(p.color)}">
+              </div>
+            </div>
+          </div>
+          <div class="field"><label for="p-role">Role</label><input id="p-role" type="text" value="${esc(p.role)}"></div>
+          <div class="field">
+            <label for="p-text">Description paragraphs</label>
+            <textarea id="p-text">${esc(joinParas(p.text))}</textarea>
+            <span class="hint">Leave a blank line between paragraphs.</span>
+          </div>
+        </section>
+
+        <section class="card stack">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+            <h3>Images (auto-compressed &lt; 500 KB)</h3>
+            <div style="display:flex;gap:6px;align-items:center">
+              <label class="hint" for="comp-fmt">Format:</label>
+              <select id="comp-fmt" style="padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:.82rem">
+                <option value="image/jpeg" ${compSettings.format === "image/jpeg" ? "selected" : ""}>JPEG (.jpg)</option>
+                <option value="image/webp" ${compSettings.format === "image/webp" ? "selected" : ""}>WebP (.webp)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="img-slot">
+            <strong style="font-size:.86rem">Cover image</strong>
+            <div class="row2">
+              <div class="field"><label>Cover filename</label><input id="p-cover" type="text" value="${esc(p.cover)}"></div>
+              <div class="field"><label>Cover alt text</label><input id="p-cover-alt" type="text" value="${esc(p.coverAlt)}"></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <label class="file-btn">Upload & compress cover<input type="file" accept="image/*" id="cover-up"></label>
+              ${coverInfo ? `<button type="button" class="icon-btn" data-dl="${esc(p.cover)}">Download cover</button>` : ""}
+              <span class="hint">Max ${compSettings.coverWidth}px wide</span>
+            </div>
+            ${imageBadge(p.cover)}
+          </div>
+
+          <div class="divider"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong style="font-size:.86rem">Project gallery (${p.images.length})</strong>
+            <button type="button" class="btn alt sm" id="add-img-slot">+ Add empty slot</button>
+          </div>
+          <div class="stack">${detailRows || `<div class="hint">No detail images yet.</div>`}</div>
+
+          <label class="drop" id="batch-drop">
+            <strong>Drop multiple images here</strong> or click to select<br>
+            <span class="hint">Resizes to max ${compSettings.detailWidth}px wide and compresses under 500 KB</span>
+            <input type="file" accept="image/*" multiple id="batch-up" class="sr-only">
+          </label>
+        </section>
+      </div>
+
+      <aside class="card stack">
+        <h3>Tile preview</h3>
+        <div class="preview-tile" style="--c:${safeHex(p.color)}" id="tile-preview">
+          <img src="${esc(previewSrc(p.cover))}" alt="" onerror="this.remove()">
+          <span id="tile-title">${esc(p.title || "Untitled")}</span>
+        </div>
+        <span class="hint">Matches the sliding project strip on the homepage. Missing covers show your chosen card color.</span>
+        <div class="divider"></div>
+        <button type="button" class="btn blue" id="go-publish">Export / Save changes</button>
+      </aside>
+    </div>
+  `;
+}
+
+function renderSandbox() {
+  const rows = data.sandbox.map((s, i) => `
+    <div class="card stack">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+        <strong style="font-size:.85rem;color:var(--mute)">Experiment #${i + 1}</strong>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="icon-btn" data-smove="${i}:-1" ${i === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="icon-btn" data-smove="${i}:1" ${i === data.sandbox.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="icon-btn danger" data-sdel="${i}">Delete</button>
+        </div>
+      </div>
+      <div class="field"><label>Title</label><input type="text" data-st="${i}" value="${esc(s.title)}"></div>
+      <div class="field"><label>Description</label><textarea style="min-height:74px" data-sd="${i}">${esc(s.desc)}</textarea></div>
+    </div>
+  `).join("");
+  return `
+    <div class="bar"><h2>Sandbox (${data.sandbox.length})</h2><button type="button" class="btn blue" id="add-sand">+ Add idea</button></div>
+    <div class="stack">${rows || `<div class="empty">No sandbox entries yet.</div>`}</div>
+  `;
+}
+
+function renderTestimonials() {
+  const rows = data.testimonials.map((t, i) => `
+    <div class="card stack">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+        <strong style="font-size:.85rem;color:var(--mute)">Quote #${i + 1}</strong>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="icon-btn" data-tmove="${i}:-1" ${i === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="icon-btn" data-tmove="${i}:1" ${i === data.testimonials.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="icon-btn danger" data-tdel="${i}">Delete</button>
+        </div>
+      </div>
+      <div class="field"><label>Quote (keep exact client wording)</label><textarea style="min-height:84px" data-tq="${i}">${esc(t.quote)}</textarea></div>
+      <div class="field"><label>Client / Brand</label><input type="text" data-tc="${i}" value="${esc(t.cite)}"></div>
+    </div>
+  `).join("");
+  return `
+    <div class="bar"><h2>Testimonials (${data.testimonials.length})</h2><button type="button" class="btn blue" id="add-say">+ Add quote</button></div>
+    <div class="stack">${rows || `<div class="empty">No testimonials yet.</div>`}</div>
+  `;
+}
+
+function renderSite() {
+  const s = data.site;
+  const socials = s.socials.map((x, i) => `
+    <div class="row3" style="align-items:end">
+      <div class="field"><label>Label</label><input type="text" data-sol="${i}" value="${esc(x.label)}"></div>
+      <div class="field"><label>URL</label><input type="url" data-sou="${i}" value="${esc(x.url)}"></div>
+      <div><button type="button" class="icon-btn danger" data-sodel="${i}">Remove</button></div>
+    </div>
+  `).join("");
+  return `
+    <div class="bar"><h2>Site Info</h2></div>
+    <div class="stack">
+      <section class="card stack">
+        <h3>Identity & SEO</h3>
+        <div class="row2">
+          <div class="field"><label>Header brand</label><input data-site="brand" type="text" value="${esc(s.brand)}"></div>
+          <div class="field"><label>Footer big name</label><input data-site="footerName" type="text" value="${esc(s.footerName)}"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Browser tab title</label><input data-site="title" type="text" value="${esc(s.title)}"></div>
+          <div class="field"><label>Contact email</label><input data-site="email" type="email" value="${esc(s.email)}"></div>
+        </div>
+        <div class="field"><label>Meta description</label><textarea style="min-height:74px" data-site="description">${esc(s.description)}</textarea></div>
+        <div class="row2">
+          <div class="field"><label>Footer note</label><input data-site="footerNote" type="text" value="${esc(s.footerNote)}"></div>
+          <div class="field"><label>Copyright</label><input data-site="copyright" type="text" value="${esc(s.copyright)}"></div>
+        </div>
+      </section>
+
+      <section class="card stack">
+        <h3>Homepage copy</h3>
+        <div class="row2">
+          <div class="field"><label>Hero first line</label><input data-site="heroLead" type="text" value="${esc(s.heroLead)}"></div>
+          <div class="field"><label>Hero accent line (blue)</label><input data-site="heroAccent" type="text" value="${esc(s.heroAccent)}"></div>
+        </div>
+        <div class="field"><label>What I do</label><input data-site="whatIDo" type="text" value="${esc(s.whatIDo)}"></div>
+        <div class="field"><label>Off the clock</label><input data-site="offTheClock" type="text" value="${esc(s.offTheClock)}"></div>
+        <div class="field"><label>Sandbox home blurb</label><input data-site="sandboxIntro" type="text" value="${esc(s.sandboxIntro)}"></div>
+        <div class="field"><label>CTA heading</label><input data-site="ctaHeading" type="text" value="${esc(s.ctaHeading)}"></div>
+      </section>
+
+      <section class="card stack">
+        <h3>Pages</h3>
+        <div class="field"><label>About paragraphs</label><textarea id="s-about">${esc(joinParas(s.about))}</textarea><span class="hint">Separate paragraphs with a blank line.</span></div>
+        <div class="field"><label>Sandbox page intro</label><input data-site="sandboxPageIntro" type="text" value="${esc(s.sandboxPageIntro)}"></div>
+        <div class="field"><label>Contact page intro</label><input data-site="contactIntro" type="text" value="${esc(s.contactIntro)}"></div>
+      </section>
+
+      <section class="card stack">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3>Social links</h3>
+          <button type="button" class="btn alt sm" id="add-social">+ Add link</button>
+        </div>
+        <div class="stack">${socials}</div>
+      </section>
+    </div>
+  `;
+}
+
+function renderPublish() {
+  const checks = validate().map(c => `<li class="${c.lvl}">${c.lvl === "ok" ? "✓" : c.lvl === "warn" ? "!" : "✕"} ${esc(c.msg)}</li>`).join("");
+  const pendingRows = [...pendingImages.entries()].map(([name, info]) => `
+    <div class="item">
+      <div class="swatch" style="background:#fff;border:1px solid var(--line)"><img src="${esc(info.url)}" alt=""></div>
+      <div class="item-info">
+        <b>${esc(name)}</b>
+        <small>${fmtKB(info.origBytes)} → ${fmtKB(info.bytes)} · ${info.width}×${info.height} · ${info.saved ? "Saved to folder" : "Needs saving/download"}</small>
+      </div>
+      <div class="item-actions">
+        <span class="pill ${info.bytes <= MAX_BYTES ? "ok" : "bad"}">${info.bytes <= MAX_BYTES ? "Under 500 KB" : "Over 500 KB"}</span>
+        <button type="button" class="btn alt sm" data-dl="${esc(name)}">Download</button>
+      </div>
+    </div>
+  `).join("");
+  const jsonText = JSON.stringify(data, null, 2);
+
+  return `
+    <div class="bar"><h2>Save & Publish</h2></div>
+    <div class="stack">
+      <section class="card stack">
+        <h3>Actions</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${"showDirectoryPicker" in window ? `<button type="button" class="btn blue" id="btn-folder">${dirHandle ? "Save all to folder" : "Connect repo folder"}</button>` : ""}
+          <button type="button" class="btn" id="btn-dl-json">Download data.json</button>
+          <button type="button" class="btn alt" id="btn-copy-json">Copy JSON</button>
+          <label class="file-btn" style="padding:10px 16px;font-size:.88rem">Import data.json<input type="file" accept=".json,application/json" id="import-json"></label>
+          <button type="button" class="btn danger" id="btn-reset">Reset to live data.json</button>
+        </div>
+        <span class="hint">“Connect repo folder” (Chrome/Edge desktop) writes <code>data.json</code> and compressed images straight into your <code>images/</code> folder. On phones or Safari, download <code>data.json</code> and your images, then upload them on GitHub.</span>
+      </section>
+
+      <section class="card stack">
+        <h3>Health check</h3>
+        <ul class="checks">${checks}</ul>
+      </section>
+
+      ${pendingRows ? `<section class="card stack"><h3>Compressed images from this session (${pendingImages.size})</h3><div class="list">${pendingRows}</div></section>` : ""}
+
+      <section class="card stack">
+        <h3>How to publish (GitHub + Vercel)</h3>
+        <ol class="steps">
+          <li>Save/download <strong>data.json</strong> and any newly compressed images from above.</li>
+          <li>On GitHub, open your repo and upload/replace <strong>data.json</strong> (or paste it using the pencil icon). Upload new images into the <strong>images/</strong> folder.</li>
+          <li>Commit the change. Vercel automatically rebuilds and updates your live site in under a minute.</li>
+        </ol>
+      </section>
+
+      <section class="card stack">
+        <h3>Generated data.json</h3>
+        <textarea class="json-box" readonly aria-label="Generated data.json">${esc(jsonText)}</textarea>
+      </section>
+    </div>
+  `;
+}
+
+function render() {
+  renderTabs();
+  const panel = $("#panel");
+  if (tab === "projects") panel.innerHTML = selectedProject > -1 ? renderProjectEditor(selectedProject) : renderProjectsList();
+  else if (tab === "sandbox") panel.innerHTML = renderSandbox();
+  else if (tab === "testimonials") panel.innerHTML = renderTestimonials();
+  else if (tab === "site") panel.innerHTML = renderSite();
+  else panel.innerHTML = renderPublish();
+  wirePanel();
+}
+
+function wirePanel() {
+  // Projects list
+  $("#add-project")?.addEventListener("click", () => {
+    const n = data.projects.length + 1;
+    const slug = `new-project-${n}`;
+    data.projects.push({
+      slug, title: "New project", cat: "", date: "", color: "#2B4BFF", role: "",
+      cover: `${slug}-cover.${buildExt(compSettings.format)}`, coverAlt: "",
+      text: [], images: [1, 2, 3].map(k => ({ file: `${slug}-${k}.${buildExt(compSettings.format)}`, alt: "" }))
+    });
+    selectedProject = data.projects.length - 1;
+    saveDraft(); render();
+  });
+  document.querySelectorAll("[data-pedit]").forEach(b => b.addEventListener("click", () => { selectedProject = +b.dataset.pedit; render(); window.scrollTo(0, 0); }));
+  document.querySelectorAll("[data-pmove]").forEach(b => b.addEventListener("click", () => { const [i, d] = b.dataset.pmove.split(":").map(Number); moveItem(data.projects, i, d); }));
+  document.querySelectorAll("[data-pdel]").forEach(b => b.addEventListener("click", () => {
+    const i = +b.dataset.pdel;
+    if (confirm(`Delete "${data.projects[i].title}"?`)) { data.projects.splice(i, 1); saveDraft(); render(); }
+  }));
+
+  // Project editor
+  if (tab === "projects" && selectedProject > -1) {
+    const p = data.projects[selectedProject];
+    $("#back-projects").addEventListener("click", () => { selectedProject = -1; render(); });
+    $("#dup-project").addEventListener("click", () => {
+      const copy = structuredClone(p);
+      copy.title = `${p.title} (Copy)`;
+      copy.slug = `${p.slug}-copy`;
+      copy.cover = `${copy.slug}-cover.${buildExt(compSettings.format)}`;
+      copy.images = copy.images.map((im, i) => ({ file: `${copy.slug}-${i + 1}.${buildExt(compSettings.format)}`, alt: im.alt }));
+      data.projects.splice(selectedProject + 1, 0, copy);
+      selectedProject += 1;
+      saveDraft(); render(); toast("Duplicated project");
+    });
+    $("#del-current").addEventListener("click", () => {
+      if (confirm(`Delete "${p.title}"?`)) { data.projects.splice(selectedProject, 1); selectedProject = -1; saveDraft(); render(); }
+    });
+    $("#go-publish").addEventListener("click", () => { tab = "publish"; render(); window.scrollTo(0, 0); });
+    $("#p-title").addEventListener("input", e => { p.title = e.target.value; $("#tile-title").textContent = p.title || "Untitled"; saveDraft(); });
+    $("#p-slug").addEventListener("input", e => { p.slug = slugify(e.target.value); saveDraft(); });
+    $("#sync-slug").addEventListener("click", () => {
+      const ns = slugify(p.title);
+      if (!ns) return toast("Enter a title first.");
+      const movePending = (oldName, newName) => {
+        if (oldName !== newName && pendingImages.has(oldName)) {
+          pendingImages.set(newName, pendingImages.get(oldName));
+          pendingImages.delete(oldName);
+        }
+      };
+      const oldCover = p.cover;
+      const oldCoverExt = p.cover.match(/\.(jpe?g|png|webp)$/i)?.[0] || `.${buildExt(compSettings.format)}`;
+      p.slug = ns;
+      p.cover = `${ns}-cover${oldCoverExt}`;
+      movePending(oldCover, p.cover);
+      p.images.forEach((im, idx) => {
+        const oldFile = im.file;
+        const ext = im.file.match(/\.(jpe?g|png|webp)$/i)?.[0] || `.${buildExt(compSettings.format)}`;
+        im.file = `${ns}-${idx + 1}${ext}`;
+        movePending(oldFile, im.file);
+      });
+      saveDraft(); render(); toast("Synced slug & image filenames");
+    });
+    $("#p-cat").addEventListener("input", e => { p.cat = e.target.value; saveDraft(); });
+    $("#p-date").addEventListener("input", e => { p.date = e.target.value; saveDraft(); });
+    $("#p-role").addEventListener("input", e => { p.role = e.target.value; saveDraft(); });
+    $("#p-color-pick").addEventListener("input", e => { p.color = e.target.value; $("#p-color").value = e.target.value; $("#tile-preview").style.setProperty("--c", p.color); saveDraft(); });
+    $("#p-color").addEventListener("input", e => { p.color = e.target.value; if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(p.color)) { $("#tile-preview").style.setProperty("--c", p.color); if (p.color.length === 7) $("#p-color-pick").value = p.color; } saveDraft(); });
+    $("#p-text").addEventListener("input", e => { p.text = splitParas(e.target.value); saveDraft(); });
+    $("#p-cover").addEventListener("input", e => { p.cover = safeFile(e.target.value); saveDraft(); });
+    $("#p-cover-alt").addEventListener("input", e => { p.coverAlt = e.target.value; saveDraft(); });
+    $("#comp-fmt").addEventListener("change", e => { compSettings.format = e.target.value; render(); });
+
+    $("#cover-up").addEventListener("change", async e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        toast("Compressing cover…");
+        const res = await compressImage(f, compSettings.coverWidth, compSettings.format);
+        const target = swapExt(p.cover || `${p.slug}-cover.jpg`, compSettings.format);
+        p.cover = target;
+        if (!p.coverAlt) p.coverAlt = `${p.title} project cover`;
+        registerPendingImage(target, res);
+        saveDraft(); render();
+        toast(`Cover compressed to ${fmtKB(res.blob.size)}`);
+      } catch (err) { toast(err.message); }
+    });
+
+    $("#add-img-slot").addEventListener("click", () => {
+      const k = p.images.length + 1;
+      p.images.push({ file: `${slugify(p.slug) || "project"}-${k}.${buildExt(compSettings.format)}`, alt: "" });
+      saveDraft(); render();
+    });
+    document.querySelectorAll("[data-imgf]").forEach(inp => inp.addEventListener("input", e => { p.images[+inp.dataset.imgf].file = safeFile(e.target.value); saveDraft(); }));
+    document.querySelectorAll("[data-imga]").forEach(inp => inp.addEventListener("input", e => { p.images[+inp.dataset.imga].alt = e.target.value; saveDraft(); }));
+    document.querySelectorAll("[data-imove]").forEach(b => b.addEventListener("click", () => { const [i, d] = b.dataset.imove.split(":").map(Number); moveItem(p.images, i, d); }));
+    document.querySelectorAll("[data-idel]").forEach(b => b.addEventListener("click", () => { p.images.splice(+b.dataset.idel, 1); saveDraft(); render(); }));
+    document.querySelectorAll("[data-imgup]").forEach(inp => inp.addEventListener("change", async e => {
+      const f = e.target.files?.[0];
+      const idx = +inp.dataset.imgup;
+      if (!f) return;
+      try {
+        toast("Compressing image…");
+        const res = await compressImage(f, compSettings.detailWidth, compSettings.format);
+        const target = swapExt(p.images[idx].file || `${p.slug}-${idx + 1}.jpg`, compSettings.format);
+        p.images[idx].file = target;
+        if (!p.images[idx].alt) p.images[idx].alt = `${p.title} design sample ${idx + 1}`;
+        registerPendingImage(target, res);
+        saveDraft(); render();
+        toast(`Compressed to ${fmtKB(res.blob.size)}`);
+      } catch (err) { toast(err.message); }
+    }));
+
+    const handleBatch = async files => {
+      const list = [...files].filter(f => f.type.startsWith("image/"));
+      if (!list.length) return;
+      toast(`Compressing ${list.length} image${list.length > 1 ? "s" : ""}…`);
+      for (const f of list) {
+        try {
+          const nextNum = p.images.length + 1;
+          const target = `${slugify(p.slug) || "project"}-${nextNum}.${buildExt(compSettings.format)}`;
+          const res = await compressImage(f, compSettings.detailWidth, compSettings.format);
+          registerPendingImage(target, res);
+          p.images.push({ file: target, alt: `${p.title} design sample ${nextNum}` });
+        } catch (err) { toast(err.message); }
+      }
+      saveDraft(); render();
+      toast("Added compressed images");
+    };
+    $("#batch-up").addEventListener("change", e => handleBatch(e.target.files || []));
+    const drop = $("#batch-drop");
+    drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); handleBatch(e.dataTransfer.files || []); });
+  }
+
+  // Sandbox
+  $("#add-sand")?.addEventListener("click", () => { data.sandbox.push({ title: "New experiment", desc: "" }); saveDraft(); render(); });
+  document.querySelectorAll("[data-st]").forEach(el => el.addEventListener("input", e => { data.sandbox[+el.dataset.st].title = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-sd]").forEach(el => el.addEventListener("input", e => { data.sandbox[+el.dataset.sd].desc = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-smove]").forEach(b => b.addEventListener("click", () => { const [i, d] = b.dataset.smove.split(":").map(Number); moveItem(data.sandbox, i, d); }));
+  document.querySelectorAll("[data-sdel]").forEach(b => b.addEventListener("click", () => { data.sandbox.splice(+b.dataset.sdel, 1); saveDraft(); render(); }));
+
+  // Testimonials
+  $("#add-say")?.addEventListener("click", () => { data.testimonials.push({ quote: "", cite: "" }); saveDraft(); render(); });
+  document.querySelectorAll("[data-tq]").forEach(el => el.addEventListener("input", e => { data.testimonials[+el.dataset.tq].quote = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-tc]").forEach(el => el.addEventListener("input", e => { data.testimonials[+el.dataset.tc].cite = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-tmove]").forEach(b => b.addEventListener("click", () => { const [i, d] = b.dataset.tmove.split(":").map(Number); moveItem(data.testimonials, i, d); }));
+  document.querySelectorAll("[data-tdel]").forEach(b => b.addEventListener("click", () => { data.testimonials.splice(+b.dataset.tdel, 1); saveDraft(); render(); }));
+
+  // Site info
+  document.querySelectorAll("[data-site]").forEach(el => el.addEventListener("input", e => { data.site[el.dataset.site] = e.target.value; saveDraft(); }));
+  $("#s-about")?.addEventListener("input", e => { data.site.about = splitParas(e.target.value); saveDraft(); });
+  $("#add-social")?.addEventListener("click", () => { data.site.socials.push({ label: "", url: "https://" }); saveDraft(); render(); });
+  document.querySelectorAll("[data-sol]").forEach(el => el.addEventListener("input", e => { data.site.socials[+el.dataset.sol].label = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-sou]").forEach(el => el.addEventListener("input", e => { data.site.socials[+el.dataset.sou].url = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-sodel]").forEach(b => b.addEventListener("click", () => { data.site.socials.splice(+b.dataset.sodel, 1); saveDraft(); render(); }));
+
+  // Download single image
+  document.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", () => {
+    const name = safeFile(b.dataset.dl);
+    const info = pendingImages.get(name);
+    if (!info) return;
+    downloadBlob(info.blob, name);
+    info.saved = true;
+    updateStatus();
+    render();
+    toast(`Downloaded ${name}`);
+  }));
+
+  // Publish actions
+  $("#btn-folder")?.addEventListener("click", () => dirHandle ? saveAllToFolder() : connectFolder());
+  $("#btn-dl-json")?.addEventListener("click", () => {
+    downloadBlob(new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }), "data.json");
+    toast("Downloaded data.json");
+  });
+  $("#btn-copy-json")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(data, null, 2) + "\n");
+      toast("Copied JSON to clipboard");
+    } catch {
+      toast("Copy failed — select from the box below.");
+    }
+  });
+  $("#import-json")?.addEventListener("change", async e => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      const parsed = JSON.parse(await f.text());
+      data = normalizeData(parsed);
+      selectedProject = -1;
+      saveDraft(); render(); toast("Imported data.json");
+    } catch {
+      toast("Invalid JSON file.");
+    }
+  });
+  $("#btn-reset")?.addEventListener("click", async () => {
+    if (!confirm("Discard your local draft and reload live data.json?")) return;
+    try { localStorage.removeItem(DRAFT_KEY); } catch {}
+    await loadInitial(true);
+    selectedProject = -1;
+    render();
+    toast("Reset to live data");
+  });
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]");
+  if (t) { tab = t.dataset.tab; render(); window.scrollTo(0, 0); }
+});
+
+$("#quick-connect").addEventListener("click", () => dirHandle ? saveAllToFolder() : connectFolder());
+
+window.addEventListener("beforeunload", e => {
+  const unsaved = [...pendingImages.values()].some(x => !x.saved);
+  if (unsaved) { e.preventDefault(); e.returnValue = ""; }
+});
+
+async function loadInitial(ignoreDraft = false) {
+  let draft = null;
+  if (!ignoreDraft) {
+    try { const raw = localStorage.getItem(DRAFT_KEY); if (raw) draft = JSON.parse(raw); } catch {}
+  }
+  if (draft) {
+    data = normalizeData(draft);
+    dirty = true;
+    sourceLabel = "Loaded draft";
+  } else {
+    try {
+      const res = await fetch("../data.json", { cache: "no-cache" });
+      if (res.ok) {
+        data = normalizeData(await res.json());
+        dirty = false;
+        sourceLabel = "Synced with data.json";
+      } else {
+        throw new Error("not ok");
+      }
+    } catch {
+      data = structuredClone(DEFAULT_DATA);
+      dirty = false;
+      sourceLabel = "Starter data (import data.json)";
+    }
+  }
+  if ("showDirectoryPicker" in window) $("#quick-connect").hidden = false;
+  updateStatus();
+}
+
+(async () => {
+  await loadInitial(false);
+  render();
+})();
+</script>
+</body>
+</html>
