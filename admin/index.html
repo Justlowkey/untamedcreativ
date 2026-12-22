@@ -14,7 +14,7 @@
 :root{
   --bg:#EEF1F6;--card:#fff;--ink:#10131C;--mute:#52596D;--blue:#2B4BFF;
   --line:#10131C1f;--ok:#0F7A4A;--ok-bg:#E7F6EE;--warn:#9A5400;--warn-bg:#FFF2DE;
-  --bad:#B42318;--bad-bg:#FDECEC;--r:18px;--pad:16px
+  --bad:#B42318;--bad-bg:#FDECEC;--r:18px;--pad:16px;--cover-ratio:1958 / 1620
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 .96rem/1.5 "Instrument Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(40px + env(safe-area-inset-bottom)) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
@@ -83,9 +83,9 @@ a{color:inherit}
 .color-row{display:flex;gap:8px;align-items:center}
 .color-row input[type="color"]{width:44px;height:42px;border:1.5px solid var(--line);border-radius:10px;padding:2px;background:#fff;cursor:pointer;flex:none}
 
-.preview-tile{position:relative;width:100%;max-width:260px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--c,#2B4BFF);display:flex;align-items:flex-end;padding:16px;color:#fff;font:800 1.25rem "Bricolage Grotesque",sans-serif}
+.preview-tile{position:relative;width:100%;max-width:260px;aspect-ratio:var(--cover-ratio);border-radius:18px;overflow:hidden;background:var(--c,#2B4BFF);display:flex;align-items:flex-end;padding:16px;color:#fff;font:800 1.25rem "Bricolage Grotesque",sans-serif}
 .preview-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,19,28,.64),rgba(16,19,28,0) 58%);pointer-events:none}
-.preview-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.preview-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .preview-tile span{position:relative;z-index:1}
 
 .img-slot{border:1px solid var(--line);border-radius:14px;padding:12px;background:#F8F9FC;display:grid;gap:10px}
@@ -148,6 +148,7 @@ const DEFAULT_DATA = {
     footerName: "favour",
     footerNote: "Say hi, even if you don’t have a project yet.",
     email: "favouraugustine388@gmail.com",
+    mixUrl: "",
     copyright: "© 2026 Untamed Creativity",
     socials: [
       { label: "Instagram", url: "https://www.instagram.com/untamedcreativ/" },
@@ -171,7 +172,7 @@ const DEFAULT_DATA = {
   projects: [
     {
       slug: "the-spot", title: "The Spot", cat: "Visual identity", date: "Feb 2026", color: "#E23D6B",
-      role: "Visual identity, social media posts, merch", cover: "the-spot-cover.jpg", coverAlt: "The Spot project cover",
+      role: "Visual identity, social media posts, merch", tags: ["Visual identity", "Social media posts", "Merch"], link: "", cover: "the-spot-cover.jpg", coverAlt: "The Spot project cover",
       text: [
         "The Spot is a liquor store brand that needed more than a logo. It needed a presence.",
         "The work covered a visual identity with colour palette, copy and mockups, plus social media posts and branded merch, so every touchpoint feels like the same place."
@@ -184,7 +185,7 @@ const DEFAULT_DATA = {
     },
     {
       slug: "the-eatery-lagos", title: "The Eatery Lagos", cat: "Social media design", date: "Sep 2025", color: "#E58A12",
-      role: "Social media flyers", cover: "the-eatery-lagos-cover.jpg", coverAlt: "The Eatery Lagos social media flyer showing a Spider-Man hand holding a branded takeaway bag above a city skyline",
+      role: "Social media flyers", tags: ["Social media design", "Social media flyers"], link: "", cover: "the-eatery-lagos-cover.jpg", coverAlt: "The Eatery Lagos social media flyer showing a Spider-Man hand holding a branded takeaway bag above a city skyline",
       text: [
         "The Eatery Lagos is a food brand in Lekki. The brief: social media flyers that stop the scroll.",
         "The designs lean into Lagos energy and internet culture, so the content feels native to the people it speaks to."
@@ -200,7 +201,7 @@ const DEFAULT_DATA = {
     },
     {
       slug: "standard-tekniks", title: "Standard Tekniks", cat: "Social media design", date: "Oct 2025", color: "#2B4BFF",
-      role: "Social media flyers", cover: "standard-tekniks-cover.jpg", coverAlt: "Standard Tekniks It's Monday HVAC poster with condenser unit, safety vest, multimeter and tools",
+      role: "Social media flyers", tags: ["Social media design", "Social media flyers"], link: "", cover: "standard-tekniks-cover.jpg", coverAlt: "Standard Tekniks It's Monday HVAC poster with condenser unit, safety vest, multimeter and tools",
       text: [
         "Standard Tekniks is an HVAC business that needed to explain technical services without losing everyday people.",
         "The flyers break down efficient, cost-effective ways to use, install and maintain HVAC systems, and make something practical look engaging and trustworthy."
@@ -216,7 +217,7 @@ const DEFAULT_DATA = {
     },
     {
       slug: "altedesk", title: "AlteDesk", cat: "Poster design", date: "May 2026", color: "#6B4DF0",
-      role: "Poster design (passion project)", cover: "altedesk-cover.jpg", coverAlt: "AlteDesk project cover",
+      role: "Poster design (passion project)", tags: ["Poster design", "Passion project"], link: "", cover: "altedesk-cover.jpg", coverAlt: "AlteDesk project cover",
       text: [
         "AlteDesk is a passion project: a stationery store, but only for the cool kids.",
         "Made in one Sunday evening, the posters imagine how a brand like this could look and feel. Unbothered, aesthetic-forward and unapologetically niche."
@@ -228,19 +229,25 @@ const DEFAULT_DATA = {
       ]
     }
   ],
+  work: [
+    { role: "Design Intern", place: "CIH", date: "2024 to present", desc: "Social media design, photo editing and content creation for hackathon campaigns and case study sessions." },
+    { role: "Freelance Designer", place: "", date: "2023 to present", desc: "Social media design, brand identity and logo design for individuals and brands." },
+    { role: "Logo Design", place: "MannyBamky Oil & Gas", date: "2022", desc: "" }
+  ],
   sandbox: [
     { title: "Bus park branding", desc: "Branding a Lagos bus park around danfo culture and wayfinding." },
     { title: "Sue Yah", desc: "A Suya-inspired law firm brand identity concept." },
     { title: "Case Study logo", desc: "A logo for a weekly learning session for students." }
   ],
   testimonials: [
-    { quote: "Working with Favour really helped give my HVAC business an online presence, he gave a very good output considering the tight deadline he had.", cite: "Olushola, Standard Tekniks" },
-    { quote: "The way he made my brand feel confident with those designs, I could really confirm that it was done with so much intentionality", cite: "Tolani, The Spot" }
+    { quote: "Working with Favour really helped give my HVAC business an online presence, he gave a very good output considering the tight deadline he had.", name: "Olushola", company: "Standard Tekniks" },
+    { quote: "The way he made my brand feel confident with those designs, I could really confirm that it was done with so much intentionality", name: "Tolani", company: "The Spot" }
   ]
 };
 
 const TABS = [
   ["projects", "Projects"],
+  ["work", "Work history"],
   ["sandbox", "Sandbox"],
   ["testimonials", "Testimonials"],
   ["site", "Site Info"],
@@ -286,6 +293,8 @@ function normalizeData(raw) {
       date: String(p.date ?? ""),
       color: safeHex(p.color),
       role: String(p.role ?? ""),
+      tags: Array.isArray(p.tags) ? p.tags.map(t => String(t).trim()).filter(Boolean) : [],
+      link: String(p.link ?? ""),
       cover: safeFile(p.cover || `${slug}-cover.jpg`),
       coverAlt: String(p.coverAlt ?? ""),
       text: Array.isArray(p.text) ? p.text.map(String) : [],
@@ -296,14 +305,25 @@ function normalizeData(raw) {
         : [1, 2, 3].map(k => ({ file: `${slug}-${k}.jpg`, alt: "" }))
     };
   });
+  const testimonials = (Array.isArray(raw.testimonials) ? raw.testimonials : DEFAULT_DATA.testimonials).map(t => {
+    if (t.name !== undefined || t.company !== undefined) {
+      return { quote: String(t.quote ?? ""), name: String(t.name ?? ""), company: String(t.company ?? "") };
+    }
+    const parts = String(t.cite ?? "").split(",");
+    return { quote: String(t.quote ?? ""), name: (parts.shift() || "").trim(), company: parts.join(",").trim() };
+  });
   return {
     site: Object.assign(structuredClone(DEFAULT_DATA.site), raw.site || {}, {
       socials: Array.isArray(raw.site?.socials) ? raw.site.socials.map(s => ({ label: String(s.label ?? ""), url: String(s.url ?? "") })) : structuredClone(DEFAULT_DATA.site.socials),
-      about: Array.isArray(raw.site?.about) ? raw.site.about.map(String) : structuredClone(DEFAULT_DATA.site.about)
+      about: Array.isArray(raw.site?.about) ? raw.site.about.map(String) : structuredClone(DEFAULT_DATA.site.about),
+      mixUrl: String(raw.site?.mixUrl ?? "")
     }),
     projects,
+    work: (Array.isArray(raw.work) ? raw.work : DEFAULT_DATA.work).map(w => ({
+      role: String(w.role ?? ""), place: String(w.place ?? ""), date: String(w.date ?? ""), desc: String(w.desc ?? "")
+    })),
     sandbox: (Array.isArray(raw.sandbox) ? raw.sandbox : DEFAULT_DATA.sandbox).map(s => ({ title: String(s.title ?? ""), desc: String(s.desc ?? "") })),
-    testimonials: (Array.isArray(raw.testimonials) ? raw.testimonials : DEFAULT_DATA.testimonials).map(t => ({ quote: String(t.quote ?? ""), cite: String(t.cite ?? "") }))
+    testimonials
   };
 }
 
@@ -644,6 +664,10 @@ function renderProjectEditor(idx) {
             </div>
           </div>
           <div class="field"><label for="p-role">Role</label><input id="p-role" type="text" value="${esc(p.role)}"></div>
+          <div class="row2">
+            <div class="field"><label for="p-tags">Tags (comma-separated)</label><input id="p-tags" type="text" value="${esc((p.tags || []).join(", "))}" placeholder="Visual identity, Social media posts"></div>
+            <div class="field"><label for="p-link">Case study link (optional)</label><input id="p-link" type="url" value="${esc(p.link || "")}" placeholder="https://www.behance.net/..."></div>
+          </div>
           <div class="field">
             <label for="p-text">Description paragraphs</label>
             <textarea id="p-text">${esc(joinParas(p.text))}</textarea>
@@ -706,6 +730,31 @@ function renderProjectEditor(idx) {
   `;
 }
 
+function renderWork() {
+  const rows = data.work.map((w, i) => `
+    <div class="card stack">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+        <strong style="font-size:.85rem;color:var(--mute)">Entry #${i + 1}</strong>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="icon-btn" data-wmove="${i}:-1" ${i === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="icon-btn" data-wmove="${i}:1" ${i === data.work.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="icon-btn danger" data-wdel="${i}">Delete</button>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>Role</label><input type="text" data-wr="${i}" value="${esc(w.role)}"></div>
+        <div class="field"><label>Company / Place (optional)</label><input type="text" data-wp="${i}" value="${esc(w.place)}"></div>
+        <div class="field"><label>Dates</label><input type="text" data-wd="${i}" value="${esc(w.date)}" placeholder="2024 to present"></div>
+      </div>
+      <div class="field"><label>Description (optional)</label><textarea style="min-height:74px" data-wdesc="${i}">${esc(w.desc)}</textarea></div>
+    </div>
+  `).join("");
+  return `
+    <div class="bar"><h2>Work history (${data.work.length})</h2><button type="button" class="btn blue" id="add-work">+ Add role</button></div>
+    <div class="stack">${rows || `<div class="empty">No work history entries yet.</div>`}</div>
+  `;
+}
+
 function renderSandbox() {
   const rows = data.sandbox.map((s, i) => `
     <div class="card stack">
@@ -739,7 +788,10 @@ function renderTestimonials() {
         </div>
       </div>
       <div class="field"><label>Quote (keep exact client wording)</label><textarea style="min-height:84px" data-tq="${i}">${esc(t.quote)}</textarea></div>
-      <div class="field"><label>Client / Brand</label><input type="text" data-tc="${i}" value="${esc(t.cite)}"></div>
+      <div class="row2">
+        <div class="field"><label>Name</label><input type="text" data-tn="${i}" value="${esc(t.name)}"></div>
+        <div class="field"><label>Company / Role</label><input type="text" data-tco="${i}" value="${esc(t.company)}"></div>
+      </div>
     </div>
   `).join("");
   return `
@@ -770,6 +822,7 @@ function renderSite() {
           <div class="field"><label>Browser tab title</label><input data-site="title" type="text" value="${esc(s.title)}"></div>
           <div class="field"><label>Contact email</label><input data-site="email" type="email" value="${esc(s.email)}"></div>
         </div>
+        <div class="field"><label>My mix URL (optional — shows “My mix” button on About & Contact)</label><input data-site="mixUrl" type="url" value="${esc(s.mixUrl || "")}" placeholder="https://..."></div>
         <div class="field"><label>Meta description</label><textarea style="min-height:74px" data-site="description">${esc(s.description)}</textarea></div>
         <div class="row2">
           <div class="field"><label>Footer note</label><input data-site="footerNote" type="text" value="${esc(s.footerNote)}"></div>
@@ -867,6 +920,7 @@ function render() {
   renderTabs();
   const panel = $("#panel");
   if (tab === "projects") panel.innerHTML = selectedProject > -1 ? renderProjectEditor(selectedProject) : renderProjectsList();
+  else if (tab === "work") panel.innerHTML = renderWork();
   else if (tab === "sandbox") panel.innerHTML = renderSandbox();
   else if (tab === "testimonials") panel.innerHTML = renderTestimonials();
   else if (tab === "site") panel.innerHTML = renderSite();
@@ -880,7 +934,7 @@ function wirePanel() {
     const n = data.projects.length + 1;
     const slug = `new-project-${n}`;
     data.projects.push({
-      slug, title: "New project", cat: "", date: "", color: "#2B4BFF", role: "",
+      slug, title: "New project", cat: "", date: "", color: "#2B4BFF", role: "", tags: [], link: "",
       cover: `${slug}-cover.${buildExt(compSettings.format)}`, coverAlt: "",
       text: [], images: [1, 2, 3].map(k => ({ file: `${slug}-${k}.${buildExt(compSettings.format)}`, alt: "" }))
     });
@@ -939,6 +993,8 @@ function wirePanel() {
     $("#p-cat").addEventListener("input", e => { p.cat = e.target.value; saveDraft(); });
     $("#p-date").addEventListener("input", e => { p.date = e.target.value; saveDraft(); });
     $("#p-role").addEventListener("input", e => { p.role = e.target.value; saveDraft(); });
+    $("#p-tags").addEventListener("input", e => { p.tags = e.target.value.split(",").map(x => x.trim()).filter(Boolean); saveDraft(); });
+    $("#p-link").addEventListener("input", e => { p.link = e.target.value.trim(); saveDraft(); });
     $("#p-color-pick").addEventListener("input", e => { p.color = e.target.value; $("#p-color").value = e.target.value; $("#tile-preview").style.setProperty("--c", p.color); saveDraft(); });
     $("#p-color").addEventListener("input", e => { p.color = e.target.value; if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(p.color)) { $("#tile-preview").style.setProperty("--c", p.color); if (p.color.length === 7) $("#p-color-pick").value = p.color; } saveDraft(); });
     $("#p-text").addEventListener("input", e => { p.text = splitParas(e.target.value); saveDraft(); });
@@ -1009,6 +1065,15 @@ function wirePanel() {
     drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); handleBatch(e.dataTransfer.files || []); });
   }
 
+  // Work history
+  $("#add-work")?.addEventListener("click", () => { data.work.push({ role: "", place: "", date: "", desc: "" }); saveDraft(); render(); });
+  document.querySelectorAll("[data-wr]").forEach(el => el.addEventListener("input", e => { data.work[+el.dataset.wr].role = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-wp]").forEach(el => el.addEventListener("input", e => { data.work[+el.dataset.wp].place = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-wd]").forEach(el => el.addEventListener("input", e => { data.work[+el.dataset.wd].date = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-wdesc]").forEach(el => el.addEventListener("input", e => { data.work[+el.dataset.wdesc].desc = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-wmove]").forEach(b => b.addEventListener("click", () => { const [i, d] = b.dataset.wmove.split(":").map(Number); moveItem(data.work, i, d); }));
+  document.querySelectorAll("[data-wdel]").forEach(b => b.addEventListener("click", () => { data.work.splice(+b.dataset.wdel, 1); saveDraft(); render(); }));
+
   // Sandbox
   $("#add-sand")?.addEventListener("click", () => { data.sandbox.push({ title: "New experiment", desc: "" }); saveDraft(); render(); });
   document.querySelectorAll("[data-st]").forEach(el => el.addEventListener("input", e => { data.sandbox[+el.dataset.st].title = e.target.value; saveDraft(); }));
@@ -1017,9 +1082,10 @@ function wirePanel() {
   document.querySelectorAll("[data-sdel]").forEach(b => b.addEventListener("click", () => { data.sandbox.splice(+b.dataset.sdel, 1); saveDraft(); render(); }));
 
   // Testimonials
-  $("#add-say")?.addEventListener("click", () => { data.testimonials.push({ quote: "", cite: "" }); saveDraft(); render(); });
+  $("#add-say")?.addEventListener("click", () => { data.testimonials.push({ quote: "", name: "", company: "" }); saveDraft(); render(); });
   document.querySelectorAll("[data-tq]").forEach(el => el.addEventListener("input", e => { data.testimonials[+el.dataset.tq].quote = e.target.value; saveDraft(); }));
-  document.querySelectorAll("[data-tc]").forEach(el => el.addEventListener("input", e => { data.testimonials[+el.dataset.tc].cite = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-tn]").forEach(el => el.addEventListener("input", e => { data.testimonials[+el.dataset.tn].name = e.target.value; saveDraft(); }));
+  document.querySelectorAll("[data-tco]").forEach(el => el.addEventListener("input", e => { data.testimonials[+el.dataset.tco].company = e.target.value; saveDraft(); }));
   document.querySelectorAll("[data-tmove]").forEach(b => b.addEventListener("click", () => { const [i, d] = b.dataset.tmove.split(":").map(Number); moveItem(data.testimonials, i, d); }));
   document.querySelectorAll("[data-tdel]").forEach(b => b.addEventListener("click", () => { data.testimonials.splice(+b.dataset.tdel, 1); saveDraft(); render(); }));
 

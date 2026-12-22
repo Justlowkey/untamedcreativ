@@ -6,6 +6,7 @@
     "footerName": "favour",
     "footerNote": "Say hi, even if you don’t have a project yet.",
     "email": "favouraugustine388@gmail.com",
+    "mixUrl": "",
     "copyright": "© 2026 Untamed Creativity",
     "socials": [
       {
@@ -43,6 +44,8 @@
       "date": "Feb 2026",
       "color": "#E23D6B",
       "role": "Visual identity, social media posts, merch",
+      "tags": ["Visual identity", "Social media posts", "Merch"],
+      "link": "",
       "cover": "the-spot-cover.jpg",
       "coverAlt": "The Spot project cover",
       "text": [
@@ -62,6 +65,8 @@
       "date": "Sep 2025",
       "color": "#E58A12",
       "role": "Social media flyers",
+      "tags": ["Social media design", "Social media flyers"],
+      "link": "",
       "cover": "the-eatery-lagos-cover.jpg",
       "coverAlt": "The Eatery Lagos social media flyer showing a Spider-Man hand holding a branded takeaway bag above a city skyline",
       "text": [
@@ -84,6 +89,8 @@
       "date": "Oct 2025",
       "color": "#2B4BFF",
       "role": "Social media flyers",
+      "tags": ["Social media design", "Social media flyers"],
+      "link": "",
       "cover": "standard-tekniks-cover.jpg",
       "coverAlt": "Standard Tekniks It's Monday HVAC poster with condenser unit, safety vest, multimeter and tools",
       "text": [
@@ -106,6 +113,8 @@
       "date": "May 2026",
       "color": "#6B4DF0",
       "role": "Poster design (passion project)",
+      "tags": ["Poster design", "Passion project"],
+      "link": "",
       "cover": "altedesk-cover.jpg",
       "coverAlt": "AlteDesk project cover",
       "text": [
@@ -117,6 +126,26 @@
         { "file": "altedesk-2.jpg", "alt": "AlteDesk design sample 2" },
         { "file": "altedesk-3.jpg", "alt": "AlteDesk design sample 3" }
       ]
+    }
+  ],
+  "work": [
+    {
+      "role": "Design Intern",
+      "place": "CIH",
+      "date": "2024 to present",
+      "desc": "Social media design, photo editing and content creation for hackathon campaigns and case study sessions."
+    },
+    {
+      "role": "Freelance Designer",
+      "place": "",
+      "date": "2023 to present",
+      "desc": "Social media design, brand identity and logo design for individuals and brands."
+    },
+    {
+      "role": "Logo Design",
+      "place": "MannyBamky Oil & Gas",
+      "date": "2022",
+      "desc": ""
     }
   ],
   "sandbox": [
@@ -136,11 +165,13 @@
   "testimonials": [
     {
       "quote": "Working with Favour really helped give my HVAC business an online presence, he gave a very good output considering the tight deadline he had.",
-      "cite": "Olushola, Standard Tekniks"
+      "name": "Olushola",
+      "company": "Standard Tekniks"
     },
     {
       "quote": "The way he made my brand feel confident with those designs, I could really confirm that it was done with so much intentionality",
-      "cite": "Tolani, The Spot"
+      "name": "Tolani",
+      "company": "The Spot"
     }
   ]
 }
