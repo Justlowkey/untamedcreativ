@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;600&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -115,20 +115,13 @@
       white-space: nowrap
     }
 
-    .top nav {
-      display: flex;
+    .top nav.inline-nav {
+      display: none;
       gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      margin-left: auto;
-      -webkit-overflow-scrolling: touch
+      margin-left: auto
     }
 
-    .top nav::-webkit-scrollbar {
-      display: none
-    }
-
-    .top nav a {
+    .top nav.inline-nav a {
       flex: none;
       padding: 8px 13px;
       border-radius: 99px;
@@ -137,9 +130,88 @@
       white-space: nowrap
     }
 
-    .top nav a[aria-current] {
+    .top nav.inline-nav a[aria-current],
+    .mobile-menu a[aria-current] {
       background: var(--ink);
       color: #fff
+    }
+
+    .menu-btn {
+      margin-left: auto;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      flex: none
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform .16s ease, opacity .14s ease
+    }
+
+    .menu-btn[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg)
+    }
+
+    .menu-btn[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0
+    }
+
+    .menu-btn[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg)
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 16px var(--pad) 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 18px 36px rgba(16, 19, 28, .12);
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: transform .16s ease, opacity .16s ease
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1
+    }
+
+    .mobile-menu[hidden] {
+      display: none
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font: 800 1.8rem/1.1 "Bricolage Grotesque", sans-serif;
+      letter-spacing: -.02em
+    }
+
+    body.menu-open {
+      overflow: hidden
     }
 
     .sec {
@@ -153,14 +225,54 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.45rem, 11.5vw, 6.2rem);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .28em;
       font-weight: 800;
+      max-width: 100%
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6em;
+      padding: .3em .9em;
+      border: 3.5px solid var(--ink);
+      border-radius: 999px;
+      background: #F8F9FC;
+      color: var(--ink);
+      font-size: clamp(1.25rem, 5.4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      max-width: 100%
+    }
+
+    .hero-pill .dot {
+      width: .35em;
+      height: .35em;
+      border-radius: 50%;
+      background: var(--blue);
+      flex: none
+    }
+
+    .hero-line {
+      display: block;
+      color: var(--blue);
+      font-size: clamp(2.15rem, 9.2vw, 5.1rem);
+      font-weight: 800;
+      line-height: .96;
+      letter-spacing: -.03em;
       max-width: 14ch
     }
 
-    .hero h1 em {
-      font-style: normal;
-      color: var(--blue)
+    .hero-plain {
+      font-size: clamp(2.45rem, 11.5vw, 6.2rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -.025em
     }
 
     .do {
@@ -242,26 +354,35 @@
       font-size: .88rem
     }
 
-    .strip {
+    .marquee {
       overflow: hidden;
-      margin: 34px 0 10px;
       -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
       mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)
     }
 
-    .strip .track {
+    .strip {
+      margin: 34px 0 10px
+    }
+
+    .marquee .track {
       display: flex;
       gap: 0;
       width: max-content;
-      animation: slide var(--strip-dur, 40s) linear infinite;
+      animation: marquee-scroll var(--marquee-dur, 40s) linear infinite;
       will-change: transform
     }
 
-    .strip .track:hover {
+    .marquee .track.reverse {
+      animation-name: marquee-scroll-reverse
+    }
+
+    .marquee:hover .track,
+    .marquee:focus-within .track,
+    .marquee.is-paused .track {
       animation-play-state: paused
     }
 
-    .strip .group {
+    .marquee .group {
       display: flex;
       gap: 14px;
       flex: none;
@@ -276,16 +397,32 @@
       border-radius: 18px;
       object-fit: cover;
       display: block;
-      background: #dfe4ee
+      background: #dfe4ee;
+      opacity: 0;
+      transition: opacity .28s ease
     }
 
-    @keyframes slide {
+    .strip img.loaded {
+      opacity: 1
+    }
+
+    @keyframes marquee-scroll {
       from {
         transform: translateX(0)
       }
 
       to {
         transform: translateX(-50%)
+      }
+    }
+
+    @keyframes marquee-scroll-reverse {
+      from {
+        transform: translateX(-50%)
+      }
+
+      to {
+        transform: translateX(0)
       }
     }
 
@@ -298,12 +435,10 @@
     .works a {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-start;
       gap: 16px;
       padding: 20px 0;
       border-top: 1px solid var(--line);
-      font: 800 clamp(1.5rem, 6.8vw, 3.4rem) "Bricolage Grotesque", sans-serif;
-      letter-spacing: -.02em;
       transition: color .15s, padding-left .15s
     }
 
@@ -311,12 +446,33 @@
       border-bottom: 1px solid var(--line)
     }
 
+    .works .work-copy {
+      display: block;
+      min-width: 0
+    }
+
+    .works .work-title {
+      display: block;
+      font: 800 clamp(1.5rem, 6.8vw, 3.4rem)/1.02 "Bricolage Grotesque", sans-serif;
+      letter-spacing: -.02em
+    }
+
+    .works .work-summary {
+      display: block;
+      margin-top: 6px;
+      font: 400 1rem/1.45 "Instrument Sans", sans-serif;
+      color: var(--mute);
+      letter-spacing: 0;
+      max-width: 40ch
+    }
+
     .works a small {
-      font: 400 .9rem "Instrument Sans", sans-serif;
+      font: 400 .9rem/1.4 "Instrument Sans", sans-serif;
       color: var(--mute);
       letter-spacing: 0;
       text-align: right;
-      flex: none
+      flex: none;
+      padding-top: 4px
     }
 
     .works a:hover,
@@ -325,28 +481,48 @@
       padding-left: 10px
     }
 
-    .say {
-      display: grid;
-      gap: 14px
+    .say-marquee {
+      margin: 0 calc(var(--pad) * -1);
+      padding: 2px 0
     }
 
-    .say blockquote {
+    .say-card {
       margin: 0;
       padding: 22px;
       border-radius: 22px;
-      background: #fff
+      background: #fff;
+      width: clamp(260px, 80vw, 360px);
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px
     }
 
-    .say p {
-      margin: 0 0 12px;
-      font-size: 1.05rem
+    .say-card p {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.5
     }
 
-    .say cite {
-      display: block;
+    .say-card cite {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       font-style: normal;
       color: var(--mute);
       font-size: .9rem
+    }
+
+    .demo-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--blue);
+      color: #fff;
+      font: 600 .7rem/1.3 "Instrument Sans", sans-serif;
+      letter-spacing: .04em
     }
 
     .big {
@@ -402,8 +578,8 @@
     }
 
     footer .name {
-      font: 800 clamp(3rem, 21vw, 13.5rem)/.88 "Bricolage Grotesque", sans-serif;
-      letter-spacing: -.05em;
+      font: 800 clamp(2.8rem, 19.5vw, 12.5rem)/.9 "Bricolage Grotesque", sans-serif;
+      letter-spacing: .01em;
       white-space: nowrap;
       margin: 8px 0 18px;
       color: #fff
@@ -453,11 +629,9 @@
 
     .footer-danfo {
       width: clamp(185px, 55vw, 330px);
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 640 / 270;
       height: auto;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 16px;
+      object-fit: contain;
       display: block;
       margin-left: auto;
       flex: none
@@ -661,20 +835,48 @@
     }
 
     @media(min-width:760px) {
+      .top nav.inline-nav {
+        display: flex
+      }
 
-      .say,
+      .menu-btn,
+      .mobile-menu {
+        display: none !important
+      }
+
       .grid2 {
         grid-template-columns: 1fr 1fr
       }
+
+      .say-marquee {
+        margin: 0
+      }
     }
 
+    /*
+      Intentional accessibility behaviour:
+      On Windows, turning "Animation effects" OFF in Accessibility settings enables
+      prefers-reduced-motion: reduce, so both marquees stop animating and become
+      horizontally scrollable with scroll-snap on those computers.
+    */
     @media(prefers-reduced-motion:reduce) {
-      .strip .track {
+      .marquee .track {
         animation: none
       }
 
-      .strip {
-        overflow-x: auto
+      .marquee {
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch
+      }
+
+      .marquee .group>* {
+        scroll-snap-align: start
+      }
+
+      .strip img {
+        opacity: 1 !important;
+        transition: none !important
       }
 
       .sticker {
@@ -700,8 +902,14 @@
   <a class="skip" href="#app">Skip to content</a>
   <div id="preview-bar" hidden></div>
   <header class="top"><a href="#" class="logo"><b id="brand">untamedcreativ</b></a>
-    <nav id="nav" aria-label="Main navigation"></nav>
+    <nav id="nav" class="inline-nav" aria-label="Main navigation"></nav>
+    <button id="menu-btn" class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
   </header>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden></nav>
   <main id="app" tabindex="-1"></main>
   <footer id="footer"></footer>
   <noscript>
@@ -720,25 +928,27 @@
     const MIX_URL = "";
     const RESUME_URL = "https://drive.google.com/file/d/1loKukpOp3_fKb6QPMNRS-QCxD4MCJ46i/view?usp=sharing";
     const ILLUSTRATIONS = [
-      "images/illustrations/web/electric_charger_illustration.jpg",
-      "images/illustrations/web/fish_scale.jpg",
-      "images/illustrations/web/money_illustration.jpg",
-      "images/illustrations/web/ovie_illustration.jpg",
-      "images/illustrations/web/sansiro_illustration.jpg",
-      "images/illustrations/web/street_fut_illustration (1).jpg",
-      "images/illustrations/web/ticket_illustration.jpg",
-      "images/illustrations/web/wet_carton_illustration.jpg"
+      "electric_charger_illustration",
+      "fish_scale",
+      "money_illustration",
+      "ovie_illustration",
+      "sansiro_illustration",
+      "street_fut_illustration (1)",
+      "ticket_illustration",
+      "transit_ticket_illustration",
+      "wet_carton_illustration"
     ];
-    const FOOTER_ILLUSTRATION = "images/illustrations/web/transit_ticket_illustration.jpg";
+    const FOOTER_DANFO_BASE = "danfo_illustration";
+    const IS_DEMO = new URLSearchParams(location.search).get("demo") === "1";
     const ICON_DOWNLOAD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
     const ICON_MAIL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
     const STICKER_CONTROLLER = `<svg class="sticker ctrl" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><g><path d="M34 18h52c13 0 23 11 26 30 2 13-3 22-11 22-6 0-10-4-15-10l-4-5c-2-2-4-3-7-3H45c-3 0-5 1-7 3l-4 5c-5 6-9 10-15 10-8 0-13-9-11-22 3-19 13-30 26-30z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M34 18h52c13 0 23 11 26 30 2 13-3 22-11 22-6 0-10-4-15-10l-4-5c-2-2-4-3-7-3H45c-3 0-5 1-7 3l-4 5c-5 6-9 10-15 10-8 0-13-9-11-22 3-19 13-30 26-30z" fill="#2B4BFF"/><path d="M33 32h8v7h7v8h-7v7h-8v-7h-7v-8h7v-7z" fill="#10131C"/><circle cx="79" cy="37" r="4.5" fill="#EEF1F6"/><circle cx="89" cy="45" r="4.5" fill="#EEF1F6"/><circle cx="79" cy="51" r="4.5" fill="#10131C"/><circle cx="69" cy="43" r="4.5" fill="#10131C"/><rect x="52" y="34" width="16" height="5" rx="2.5" fill="#10131C"/><circle cx="48" cy="50" r="6" fill="#10131C"/><circle cx="72" cy="50" r="6" fill="#10131C" opacity=".2"/></g></svg>`;
     const STICKER_DECKS = `<svg class="sticker decks" viewBox="0 0 132 82" aria-hidden="true" focusable="false"><g><rect x="10" y="14" width="112" height="54" rx="10" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><rect x="10" y="14" width="112" height="54" rx="10" fill="#EEF1F6"/><circle cx="38" cy="41" r="20" fill="#10131C"/><circle cx="38" cy="41" r="13" fill="none" stroke="#2B4BFF" stroke-width="2.5"/><circle cx="38" cy="41" r="5" fill="#2B4BFF"/><circle cx="94" cy="41" r="20" fill="#10131C"/><circle cx="94" cy="41" r="13" fill="none" stroke="#2B4BFF" stroke-width="2.5"/><circle cx="94" cy="41" r="5" fill="#2B4BFF"/><rect x="61" y="24" width="10" height="20" rx="2" fill="#10131C"/><rect x="62" y="31" width="8" height="4" rx="1" fill="#2B4BFF"/><rect x="61" y="50" width="10" height="8" rx="2" fill="#2B4BFF"/><circle cx="66" cy="20" r="2" fill="#10131C"/></g></svg>`;
     const P = [
-      { slug: "the-spot", title: "The Spot", cat: "Visual identity", date: "Feb 2026", color: "#E23D6B", role: "Visual identity, social media posts, merch", tags: ["Visual identity", "Social media posts", "Merch"], link: "", cover: "the-spot-cover.jpg", coverAlt: "The Spot project cover", text: ["The Spot is a liquor store brand that needed more than a logo. It needed a presence.", "The work covered a visual identity with colour palette, copy and mockups, plus social media posts and branded merch, so every touchpoint feels like the same place."], images: [{ file: "the-spot-1.jpg", alt: "The Spot design sample 1" }, { file: "the-spot-2.jpg", alt: "The Spot design sample 2" }, { file: "the-spot-3.jpg", alt: "The Spot design sample 3" }] },
-      { slug: "the-eatery-lagos", title: "The Eatery Lagos", cat: "Social media design", date: "Sep 2025", color: "#E58A12", role: "Social media flyers", tags: ["Social media design", "Social media flyers"], link: "", cover: "the-eatery-lagos-cover.jpg", coverAlt: "The Eatery Lagos social media flyer showing a Spider-Man hand holding a branded takeaway bag above a city skyline", text: ["The Eatery Lagos is a food brand in Lekki. The brief: social media flyers that stop the scroll.", "The designs lean into Lagos energy and internet culture, so the content feels native to the people it speaks to."], images: [{ file: "the-eatery-lagos-1.jpg", alt: "The Eatery Lagos flyer: Spider-Man hand holding a branded takeaway bag over a city skyline" }, { file: "the-eatery-lagos-2.jpg", alt: "The Eatery Lagos flyer: Special Orders, Pay, Grab 'n' Go with takeaway bag and POS terminal" }, { file: "the-eatery-lagos-3.jpg", alt: "The Eatery Lagos flyer: Now Introducing Coupons, Save 10% weekend discount voucher" }, { file: "the-eatery-lagos-4.jpg", alt: "The Eatery Lagos x Gameland Lagos collaboration flyer featuring a chef holding a game controller" }, { file: "the-eatery-lagos-5.jpg", alt: "The Eatery Lagos flyer: Lekki traffic billboard with 'This is not your aunty's jollof'" }, { file: "the-eatery-lagos-6.jpg", alt: "The Eatery Lagos flyer: POV smartphone photo of jollof rice, chicken and plantain" }] },
-      { slug: "standard-tekniks", title: "Standard Tekniks", cat: "Social media design", date: "Oct 2025", color: "#2B4BFF", role: "Social media flyers", tags: ["Social media design", "Social media flyers"], link: "", cover: "standard-tekniks-cover.jpg", coverAlt: "Standard Tekniks It's Monday HVAC poster with condenser unit, safety vest, multimeter and tools", text: ["Standard Tekniks is an HVAC business that needed to explain technical services without losing everyday people.", "The flyers break down efficient, cost-effective ways to use, install and maintain HVAC systems, and make something practical look engaging and trustworthy."], images: [{ file: "standard-tekniks-1.jpg", alt: "Standard Tekniks flyer: Your Comfort, Your Control featuring a smart thermostat display" }, { file: "standard-tekniks-2.jpg", alt: "Standard Tekniks flyer: Standard Installation and Maintenance with miniature technicians on an AC unit" }, { file: "standard-tekniks-3.jpg", alt: "Standard Tekniks flyer: Quality HVAC Solutions listing core specialty services" }, { file: "standard-tekniks-4.jpg", alt: "Standard Tekniks flyer: It's Monday flatlay with AC unit, safety vest, multimeter, wrench and pliers" }, { file: "standard-tekniks-5.jpg", alt: "Standard Tekniks flyer: Switch to the good side comparing prepaid meter usage on HVAC units" }, { file: "standard-tekniks-6.jpg", alt: "Standard Tekniks flyer: TGIF weekend comfort scene under a wall-mounted AC unit" }] },
-      { slug: "altedesk", title: "AlteDesk", cat: "Poster design", date: "May 2026", color: "#6B4DF0", role: "Poster design (passion project)", tags: ["Poster design", "Passion project"], link: "", cover: "altedesk-cover.jpg", coverAlt: "AlteDesk project cover", text: ["AlteDesk is a passion project: a stationery store, but only for the cool kids.", "Made in one Sunday evening, the posters imagine how a brand like this could look and feel. Unbothered, aesthetic-forward and unapologetically niche."], images: [{ file: "altedesk-1.jpg", alt: "AlteDesk design sample 1" }, { file: "altedesk-2.jpg", alt: "AlteDesk design sample 2" }, { file: "altedesk-3.jpg", alt: "AlteDesk design sample 3" }] }
+      { slug: "the-spot", title: "The Spot", summary: "Visual identity, social posts and merch for a liquor store.", cat: "Visual identity", date: "Feb 2026", color: "#E23D6B", role: "Visual identity, social media posts, merch", tags: ["Visual identity", "Social media posts", "Merch"], link: "", cover: "the-spot-cover.jpg", coverAlt: "The Spot project cover", text: ["The Spot is a liquor store brand that needed more than a logo. It needed a presence.", "The work covered a visual identity with colour palette, copy and mockups, plus social media posts and branded merch, so every touchpoint feels like the same place."], images: [{ file: "the-spot-1.jpg", alt: "The Spot design sample 1" }, { file: "the-spot-2.jpg", alt: "The Spot design sample 2" }, { file: "the-spot-3.jpg", alt: "The Spot design sample 3" }] },
+      { slug: "the-eatery-lagos", title: "The Eatery Lagos", summary: "Scroll-stopping social media flyers for a Lekki food brand.", cat: "Social media design", date: "Sep 2025", color: "#E58A12", role: "Social media flyers", tags: ["Social media design", "Social media flyers"], link: "", cover: "the-eatery-lagos-cover.jpg", coverAlt: "The Eatery Lagos social media flyer showing a Spider-Man hand holding a branded takeaway bag above a city skyline", text: ["The Eatery Lagos is a food brand in Lekki. The brief: social media flyers that stop the scroll.", "The designs lean into Lagos energy and internet culture, so the content feels native to the people it speaks to."], images: [{ file: "the-eatery-lagos-1.jpg", alt: "The Eatery Lagos flyer: Spider-Man hand holding a branded takeaway bag over a city skyline" }, { file: "the-eatery-lagos-2.jpg", alt: "The Eatery Lagos flyer: Special Orders, Pay, Grab 'n' Go with takeaway bag and POS terminal" }, { file: "the-eatery-lagos-3.jpg", alt: "The Eatery Lagos flyer: Now Introducing Coupons, Save 10% weekend discount voucher" }, { file: "the-eatery-lagos-4.jpg", alt: "The Eatery Lagos x Gameland Lagos collaboration flyer featuring a chef holding a game controller" }, { file: "the-eatery-lagos-5.jpg", alt: "The Eatery Lagos flyer: Lekki traffic billboard with 'This is not your aunty's jollof'" }, { file: "the-eatery-lagos-6.jpg", alt: "The Eatery Lagos flyer: POV smartphone photo of jollof rice, chicken and plantain" }] },
+      { slug: "standard-tekniks", title: "Standard Tekniks", summary: "Social flyers making HVAC services clear, practical and trustworthy.", cat: "Social media design", date: "Oct 2025", color: "#2B4BFF", role: "Social media flyers", tags: ["Social media design", "Social media flyers"], link: "", cover: "standard-tekniks-cover.jpg", coverAlt: "Standard Tekniks It's Monday HVAC poster with condenser unit, safety vest, multimeter and tools", text: ["Standard Tekniks is an HVAC business that needed to explain technical services without losing everyday people.", "The flyers break down efficient, cost-effective ways to use, install and maintain HVAC systems, and make something practical look engaging and trustworthy."], images: [{ file: "standard-tekniks-1.jpg", alt: "Standard Tekniks flyer: Your Comfort, Your Control featuring a smart thermostat display" }, { file: "standard-tekniks-2.jpg", alt: "Standard Tekniks flyer: Standard Installation and Maintenance with miniature technicians on an AC unit" }, { file: "standard-tekniks-3.jpg", alt: "Standard Tekniks flyer: Quality HVAC Solutions listing core specialty services" }, { file: "standard-tekniks-4.jpg", alt: "Standard Tekniks flyer: It's Monday flatlay with AC unit, safety vest, multimeter, wrench and pliers" }, { file: "standard-tekniks-5.jpg", alt: "Standard Tekniks flyer: Switch to the good side comparing prepaid meter usage on HVAC units" }, { file: "standard-tekniks-6.jpg", alt: "Standard Tekniks flyer: TGIF weekend comfort scene under a wall-mounted AC unit" }] },
+      { slug: "altedesk", title: "AlteDesk", summary: "Poster concepts for a stationery brand made for cool kids.", cat: "Poster design", date: "May 2026", color: "#6B4DF0", role: "Poster design (passion project)", tags: ["Poster design", "Passion project"], link: "", cover: "altedesk-cover.jpg", coverAlt: "AlteDesk project cover", text: ["AlteDesk is a passion project: a stationery store, but only for the cool kids.", "Made in one Sunday evening, the posters imagine how a brand like this could look and feel. Unbothered, aesthetic-forward and unapologetically niche."], images: [{ file: "altedesk-1.jpg", alt: "AlteDesk design sample 1" }, { file: "altedesk-2.jpg", alt: "AlteDesk design sample 2" }, { file: "altedesk-3.jpg", alt: "AlteDesk design sample 3" }] }
     ];
     const SAND = [
       { title: "Bus park branding", desc: "Branding a Lagos bus park around danfo culture and wayfinding." },
@@ -748,6 +958,14 @@
     const SAY = [
       { quote: "Working with Favour really helped give my HVAC business an online presence, he gave a very good output considering the tight deadline he had.", name: "Olushola", company: "Standard Tekniks" },
       { quote: "The way he made my brand feel confident with those designs, I could really confirm that it was done with so much intentionality", name: "Tolani", company: "The Spot" }
+    ];
+    // Placeholder testimonials rendered ONLY when the URL contains ?demo=1.
+    // Never shown to real visitors without that query parameter.
+    const DEMO_SAY = [
+      { quote: "This is a placeholder testimonial for previewing the scrolling testimonials layout with extra cards.", name: "Demo name", company: "Demo company", demo: true },
+      { quote: "Placeholder feedback text only. Real client testimonials replace this when live.", name: "Demo name", company: "Demo company", demo: true },
+      { quote: "Another placeholder quote to test how the marquee wraps and paces across desktop and mobile screens.", name: "Demo name", company: "Demo company", demo: true },
+      { quote: "Final placeholder card for layout testing. Visible only when ?demo=1 is present in the URL.", name: "Demo name", company: "Demo company", demo: true }
     ];
     const WORK = [
       { role: "Design Intern", place: "CIH", date: "2024 to present", desc: "Social media design, photo editing and content creation for hackathon campaigns and case study sessions." },
@@ -770,11 +988,11 @@
           { label: "Behance", url: "https://www.behance.net/untamedcreativity/" },
           { label: "X", url: "https://x.com/untamedcreativ" }
         ],
-        heroLead: "hey, i’m Favour.",
-        heroAccent: "this is where my work lives.",
+        heroLead: "Hey, I’m Favour.",
+        heroAccent: "This is where my work lives.",
         whatIDo: "social media design, visual identity, illustration",
         offTheClock: "When I’m not designing, I’m on a controller, on a tennis court, or behind a DJ mixer.",
-        sandboxIntro: "Ideas I try because I love designing, whether or not they end up client-ready.",
+        sandboxIntro: "Ideas I execute because of my passion for design, whether or not they end up client-ready.",
         sandboxPageIntro: "Explorations, side ideas and designing for the love of it.",
         ctaHeading: "If your brand needs a visual system, let’s talk.",
         about: [
@@ -789,7 +1007,7 @@
       sandbox: SAND,
       testimonials: SAY
     };
-    const app = document.getElementById("app"), nav = document.getElementById("nav"), brandEl = document.getElementById("brand"), footerEl = document.getElementById("footer"), previewBar = document.getElementById("preview-bar");
+    const app = document.getElementById("app"), nav = document.getElementById("nav"), menuBtn = document.getElementById("menu-btn"), mobileMenu = document.getElementById("mobile-menu"), brandEl = document.getElementById("brand"), footerEl = document.getElementById("footer"), previewBar = document.getElementById("preview-bar");
     let DATA = FALLBACK_DATA;
 
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -849,52 +1067,92 @@
       btn._copyTimer = setTimeout(() => { btn.textContent = prev }, 1800);
     }
 
-    function stripRepeatCount() {
+    function illustrationTileHTML(baseName, idx, isFirstGroup) {
+      const base = `images/illustrations/web/${baseName}`;
+      const src320 = esc(encodeURI(`${base}-320.jpg`));
+      const src480 = esc(encodeURI(`${base}-480.jpg`));
+      const src640 = esc(encodeURI(`${base}-640.jpg`));
+      const loading = (isFirstGroup && idx < 3) ? "eager" : "lazy";
+      const fetchPrio = (isFirstGroup && idx < 2) ? ` fetchpriority="high"` : "";
+      return `<img src="${src480}" srcset="${src320} 320w, ${src480} 480w, ${src640} 640w" sizes="(max-width: 583px) 48vw, 280px" alt="" width="640" height="640" loading="${loading}"${fetchPrio} decoding="async">`;
+    }
+
+    function testimonialCardHTML(t) {
+      const badge = t.demo ? `<span class="demo-badge">DEMO</span>` : "";
+      return `<blockquote class="say-card"><p>${esc(t.quote)}</p><cite><span>${esc(testimonialCite(t))}</span>${badge}</cite></blockquote>`;
+    }
+
+    // Shared marquee builder for both the illustration strip and testimonials strip.
+    // Creates two identical .group elements inside trackEl, repeats items until each
+    // group is at least 1.5x the viewport width, and computes duration from width / pxPerSec.
+    function makeMarquee(trackEl, items, { pxPerSec = 40, reverse = false, exposeFirstGroup = false, renderItem } = {}) {
+      if (!trackEl || !Array.isArray(items) || !items.length || typeof renderItem !== "function") return;
       const vw = Math.max(window.innerWidth || 0, 320);
-      const tileW = Math.max(170, Math.min(vw * 0.48, 280)) + 14;
-      const listW = Math.max(1, ILLUSTRATIONS.length) * tileW;
-      return Math.max(1, Math.ceil((vw * 1.5) / listW));
-    }
 
-    function stripGroupMarkup(isFirstGroup) {
-      const reps = stripRepeatCount();
-      let out = "";
-      let idx = 0;
-      for (let r = 0; r < reps; r++) {
-        for (let i = 0; i < ILLUSTRATIONS.length; i++) {
-          const loading = (isFirstGroup && idx < 4) ? "eager" : "lazy";
-          out += `<img src="${esc(encodeURI(ILLUSTRATIONS[i]))}" alt="" width="640" height="640" loading="${loading}" decoding="async">`;
-          idx++;
+      // Measure one copy of items synchronously (items have fixed CSS widths)
+      trackEl.classList.toggle("reverse", Boolean(reverse));
+      trackEl.innerHTML = `<div class="group">${items.map((item, i) => renderItem(item, i, true)).join("")}</div>`;
+      const probe = trackEl.querySelector(".group");
+      const oneGroupW = probe ? probe.getBoundingClientRect().width : 0;
+      const reps = oneGroupW > 0 ? Math.max(1, Math.ceil((vw * 1.5) / oneGroupW)) : 1;
+
+      const buildGroup = (isFirst) => {
+        let html = "";
+        let idx = 0;
+        for (let r = 0; r < reps; r++) {
+          for (let i = 0; i < items.length; i++) {
+            html += renderItem(items[i], idx, isFirst);
+            idx++;
+          }
         }
-      }
-      return out;
-    }
+        return html;
+      };
 
-    function tiles() {
-      if (!ILLUSTRATIONS.length) return "";
-      const g1 = stripGroupMarkup(true);
-      const g2 = stripGroupMarkup(false);
-      return `<div class="group">${g1}</div><div class="group">${g2}</div>`;
-    }
-
-    function updateStripSpeed() {
-      const strip = document.querySelector(".strip");
-      if (!strip) return;
-      const track = strip.querySelector(".track");
-      const firstGroup = strip.querySelector(".group");
-      if (!track || !firstGroup) return;
-      const desiredReps = stripRepeatCount();
-      const currentReps = Math.round(firstGroup.children.length / Math.max(1, ILLUSTRATIONS.length));
-      if (currentReps !== desiredReps) {
-        track.innerHTML = tiles();
-      }
-      const group = strip.querySelector(".group");
-      if (!group) return;
-      const w = group.getBoundingClientRect().width;
+      const g1Attrs = exposeFirstGroup ? "" : ` aria-hidden="true"`;
+      trackEl.innerHTML = `<div class="group"${g1Attrs}>${buildGroup(true)}</div><div class="group" aria-hidden="true">${buildGroup(false)}</div>`;
+      const group = trackEl.querySelector(".group");
+      const w = group ? group.getBoundingClientRect().width : 0;
       if (w > 0) {
-        const dur = Math.max(12, w / 40);
-        track.style.setProperty("--strip-dur", `${dur.toFixed(2)}s`);
+        const dur = Math.max(10, w / pxPerSec);
+        trackEl.style.setProperty("--marquee-dur", `${dur.toFixed(2)}s`);
       }
+
+      // Fade in strip images smoothly as they finish loading (and immediately if cached)
+      trackEl.querySelectorAll("img").forEach(img => {
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.add("loaded");
+        } else {
+          img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
+          img.addEventListener("error", () => img.classList.add("loaded"), { once: true });
+        }
+      });
+    }
+
+    function initMarquees() {
+      const stripTrack = document.querySelector(".strip .track");
+      if (stripTrack && ILLUSTRATIONS.length) {
+        makeMarquee(stripTrack, ILLUSTRATIONS, {
+          pxPerSec: 40,
+          reverse: false,
+          exposeFirstGroup: false,
+          renderItem: (name, idx, isFirst) => illustrationTileHTML(name, idx, isFirst)
+        });
+      }
+      const sayTrack = document.querySelector(".say-marquee .track");
+      const list = activeTestimonials();
+      if (sayTrack && list.length) {
+        makeMarquee(sayTrack, list, {
+          pxPerSec: 30,
+          reverse: true,
+          exposeFirstGroup: true,
+          renderItem: (item) => testimonialCardHTML(item)
+        });
+      }
+    }
+
+    function activeTestimonials() {
+      const base = (DATA.testimonials || []).slice();
+      return IS_DEMO ? base.concat(DEMO_SAY) : base;
     }
 
     function updateFooterLayout() {
@@ -918,7 +1176,7 @@
     function worksList() {
       const list = DATA.projects || [];
       if (!list.length) return `<p class="empty">No projects published yet.</p>`;
-      return `<div class="works">${list.map(p => `<a href="#${encodeURIComponent(slugify(p.slug))}">${esc(p.title)}<small>${esc(p.cat)}<br>${esc(p.date)}</small></a>`).join("")}</div>`;
+      return `<div class="works">${list.map(p => `<a href="#${encodeURIComponent(slugify(p.slug))}"><span class="work-copy"><span class="work-title">${esc(p.title)}</span>${p.summary ? `<span class="work-summary">${esc(p.summary)}</span>` : ""}</span><small>${esc(p.cat)}<br>${esc(p.date)}</small></a>`).join("")}</div>`;
     }
 
     function ctaBlock() {
@@ -933,7 +1191,9 @@
       if (descMeta && s.description) descMeta.setAttribute("content", s.description);
       brandEl.textContent = s.brand || "untamedcreativ";
       const socials = (s.socials || []).map(x => `<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a>`).join("");
-      footerEl.innerHTML = `<div class="footer-inner"><div class="footer-top"><p class="footer-note">${esc(s.footerNote)}</p>${STICKER_CONTROLLER}</div><div class="name">${esc(s.footerName)}</div><div class="footer-email"><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${copyEmailBtn(s.email, "btn copy-btn")}</div><div class="footer-visual">${STICKER_DECKS}<img class="footer-danfo" src="${esc(encodeURI(FOOTER_ILLUSTRATION))}" alt="" width="640" height="640" loading="lazy" decoding="async" aria-hidden="true"></div><div class="row">${socials}<span>${esc(s.copyright)}</span></div></div>`;
+      const danfoBase = `images/illustrations/web/${FOOTER_DANFO_BASE}`;
+      const danfoImg = `<img class="footer-danfo" src="${esc(encodeURI(`${danfoBase}-480.png`))}" srcset="${esc(encodeURI(`${danfoBase}-320.png`))} 320w, ${esc(encodeURI(`${danfoBase}-480.png`))} 480w, ${esc(encodeURI(`${danfoBase}-640.png`))} 640w" sizes="(max-width: 759px) 55vw, 330px" alt="" width="640" height="270" loading="lazy" decoding="async" aria-hidden="true">`;
+      footerEl.innerHTML = `<div class="footer-inner"><div class="footer-top"><p class="footer-note">${esc(s.footerNote)}</p>${STICKER_CONTROLLER}</div><div class="name">${esc(s.footerName)}</div><div class="footer-email"><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${copyEmailBtn(s.email, "btn copy-btn")}</div><div class="footer-visual">${STICKER_DECKS}${danfoImg}</div><div class="row">${socials}<span>${esc(s.copyright)}</span></div></div>`;
       updateFooterLayout();
     }
 
@@ -962,11 +1222,13 @@
     const VIEWS = {
       "": () => {
         const s = DATA.site;
-        const strip = ILLUSTRATIONS.length ? `<div class="strip" aria-hidden="true"><div class="track">${tiles()}</div></div>` : "";
-        const say = (DATA.testimonials || []).length ? `<section class="sec"><h2 class="h2">What people say</h2><div class="say">${DATA.testimonials.map(t => `<blockquote><p>${esc(t.quote)}</p><cite>${esc(testimonialCite(t))}</cite></blockquote>`).join("")}</div></section>` : "";
-        return `<section class="sec hero"><h1>${esc(s.heroLead)} <em>${esc(s.heroAccent)}</em></h1><p class="do"><b>What I do:</b> ${esc(s.whatIDo)}</p><div class="btns"><a class="btn" href="#contact">Reach out</a><a class="btn alt" href="#works">See my work</a>${resumeBtn("btn ghost")}</div></section>${strip}<section class="sec"><h2 class="h2">Selected work</h2>${worksList()}</section>${say}<section class="sec"><h2 class="h2">Off the clock</h2><p class="big">${esc(s.offTheClock)}</p></section><section class="sec"><h2 class="h2">Sandbox</h2><p class="big">${esc(s.sandboxIntro)}</p><div class="btns"><a class="btn alt" href="#sandbox">Open the sandbox</a></div></section>${ctaBlock()}`;
+        const strip = ILLUSTRATIONS.length ? `<div class="marquee strip" aria-hidden="true"><div class="track"></div></div>` : "";
+        const sayList = activeTestimonials();
+        const say = sayList.length ? `<section class="sec"><h2 class="h2">What people say</h2><div class="marquee say-marquee" role="region" aria-label="Testimonials"><div class="track"></div></div></section>` : "";
+        const sandboxTeaser = "Ideas I execute because of my passion for design, whether or not they end up client-ready.";
+        return `<section class="sec hero"><h1><span class="hero-pill"><span class="dot" aria-hidden="true"></span>Hey, I’m Favour.<span class="dot" aria-hidden="true"></span></span><span class="hero-line">This is where my work lives.</span></h1><p class="do"><b>What I do:</b> ${esc(s.whatIDo)}</p><div class="btns"><a class="btn" href="#contact">Reach out</a><a class="btn alt" href="#works">See my work</a>${resumeBtn("btn ghost")}</div></section>${strip}<section class="sec"><h2 class="h2">Selected work</h2>${worksList()}</section>${say}<section class="sec"><h2 class="h2">Off the clock</h2><p class="big">${esc(s.offTheClock)}</p><div class="btns"><a class="btn alt" href="#about">More About Me</a></div></section><section class="sec"><h2 class="h2">Sandbox</h2><p class="big">${esc(sandboxTeaser)}</p><div class="btns"><a class="btn alt" href="#sandbox">Open the sandbox</a></div></section>${ctaBlock()}`;
       },
-      works: () => `<section class="sec hero"><h1>Works</h1></section><section class="sec" style="margin-top:24px">${worksList()}</section>`,
+      works: () => `<section class="sec hero"><h1 class="hero-plain">Works</h1></section><section class="sec" style="margin-top:24px">${worksList()}</section>`,
       about: () => {
         const s = DATA.site;
         return `<article class="page"><h1>About</h1>${(s.about || []).map(p => `<p>${esc(p)}</p>`).join("")}<div class="btns"><a class="btn" href="mailto:${esc(s.email)}">Hire me</a>${resumeBtn("btn ghost")}${mixBtn()}</div>${workHistory()}</article>`;
@@ -1016,19 +1278,57 @@
         app.innerHTML = VIEWS.notfound();
         cur = "";
       }
-      nav.innerHTML = NAV.map(([k, t]) => `<a href="#${k}"${k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+      const navLinks = NAV.map(([k, t]) => `<a href="#${k}"${k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+      nav.innerHTML = navLinks;
+      if (mobileMenu) mobileMenu.innerHTML = navLinks;
+      closeMenu(false);
       window.scrollTo(0, 0);
       requestAnimationFrame(() => {
-        updateStripSpeed();
+        initMarquees();
         updateFooterLayout();
       });
     }
 
+    function openMenu() {
+      if (!menuBtn || !mobileMenu) return;
+      const topBar = document.querySelector(".top");
+      if (topBar) mobileMenu.style.top = `${Math.ceil(topBar.getBoundingClientRect().bottom)}px`;
+      mobileMenu.hidden = false;
+      requestAnimationFrame(() => {
+        mobileMenu.classList.add("open");
+        const firstLink = mobileMenu.querySelector("a");
+        if (firstLink) firstLink.focus();
+      });
+      menuBtn.setAttribute("aria-expanded", "true");
+      document.body.classList.add("menu-open");
+    }
+
+    function closeMenu(returnFocus = true) {
+      if (!menuBtn || !mobileMenu) return;
+      const wasOpen = menuBtn.getAttribute("aria-expanded") === "true";
+      if (!wasOpen) return;
+      menuBtn.setAttribute("aria-expanded", "false");
+      mobileMenu.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => {
+        if (menuBtn.getAttribute("aria-expanded") === "false") {
+          mobileMenu.hidden = true;
+        }
+      }, reduce ? 0 : 170);
+      if (returnFocus) menuBtn.focus();
+    }
+
     function normalizeData(raw) {
       if (!raw || typeof raw !== "object") return FALLBACK_DATA;
+      const summaryBySlug = Object.fromEntries(P.map(p => [slugify(p.slug), p.summary || ""]));
+      const projects = (Array.isArray(raw.projects) ? raw.projects : FALLBACK_DATA.projects).map(p => {
+        const key = slugify(p.slug);
+        return p.summary ? p : Object.assign({}, p, { summary: summaryBySlug[key] || "" });
+      });
       return {
         site: Object.assign({}, FALLBACK_DATA.site, raw.site || {}),
-        projects: Array.isArray(raw.projects) ? raw.projects : FALLBACK_DATA.projects,
+        projects,
         work: Array.isArray(raw.work) ? raw.work : FALLBACK_DATA.work,
         sandbox: Array.isArray(raw.sandbox) ? raw.sandbox : FALLBACK_DATA.sandbox,
         testimonials: Array.isArray(raw.testimonials) ? raw.testimonials : FALLBACK_DATA.testimonials
@@ -1066,7 +1366,41 @@
       document.addEventListener("click", e => {
         const btn = e.target.closest("[data-copy-email]");
         if (btn) handleCopyClick(btn);
+        if (menuBtn && mobileMenu && menuBtn.getAttribute("aria-expanded") === "true") {
+          if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+            closeMenu(false);
+          }
+        }
       });
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          if (menuBtn.getAttribute("aria-expanded") === "true") {
+            closeMenu(true);
+          } else {
+            openMenu();
+          }
+        });
+        mobileMenu.addEventListener("click", e => {
+          if (e.target.closest("a")) closeMenu(false);
+        });
+        document.addEventListener("keydown", e => {
+          if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
+            closeMenu(true);
+          }
+        });
+      }
+      // Pause marquees while pressed on touch devices so text can be read
+      const pauseSelector = ".marquee";
+      document.addEventListener("pointerdown", e => {
+        const m = e.target.closest(pauseSelector);
+        if (m) m.classList.add("is-paused");
+      }, { passive: true });
+      const clearPause = () => {
+        document.querySelectorAll(".marquee.is-paused").forEach(m => m.classList.remove("is-paused"));
+      };
+      document.addEventListener("pointerup", clearPause, { passive: true });
+      document.addEventListener("pointercancel", clearPause, { passive: true });
+      document.addEventListener("touchend", clearPause, { passive: true });
       if ("ResizeObserver" in window && footerEl) {
         new ResizeObserver(() => updateFooterLayout()).observe(footerEl);
       }
@@ -1074,9 +1408,10 @@
       const onResize = () => {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
-          updateStripSpeed();
+          if (window.innerWidth >= 760) closeMenu(false);
+          initMarquees();
           updateFooterLayout();
-        }, 80);
+        }, 100);
       };
       addEventListener("resize", onResize);
       addEventListener("orientationchange", onResize);
